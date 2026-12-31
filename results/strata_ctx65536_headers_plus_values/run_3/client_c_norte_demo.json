@@ -1,0 +1,179 @@
+{
+  "source_file": "client_c_norte_demo.xlsx",
+  "date": "2026-12-27T13:03:08-06:00",
+  "run_number": 3,
+  "engine": "strata",
+  "engine_version": "app 0.2.44, engine q4_lite 0.1.83",
+  "model_name": "qwen4-35b-a3b-compact",
+  "context_size": 65536,
+  "mode": "headers_plus_values",
+  "local_options": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8070"
+  },
+  "instructions_sha256": "0a5f96a481bda205527951b658e5a2a48d21c2f1801777729d72f3c6196b8467",
+  "file_sha256": "52aff7cca98c9a9fe1a6fee1524c16da65ededc6f6cb90a0bcaf44e3416e0c92",
+  "request_sha256": "4bf82fe641da9fda3b08993e1d98f0ba5acd786081120be9001de69c69ae6202",
+  "git_commit": "3321bc0",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 20.49,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Ref #",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.95,
+      "reason": "Client's own reference code; the system creates its own record id.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "PROYECTO",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.97,
+      "reason": "PROYECTO is Spanish for project; values are project names.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Agmt Type",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "Agmt Type is agreement type; values are Lease, Easement, Purchase.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Estado",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.95,
+      "reason": "Estado is Spanish for status; values like Signed indicate agreement status.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Signed / Firmado",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.95,
+      "reason": "Signed / Firmado holds the date the agreement was signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Vence",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.95,
+      "reason": "Vence is Spanish for expires; dates are ~10 years out, matching expiry.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Owner Name",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.97,
+      "reason": "Owner Name is the landowner's name.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "LSD/Qtr-Sec-Twp-Rge-Mer",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.97,
+      "reason": "LSD/Qtr-Sec-Twp-Rge-Mer is the Alberta legal land description format.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Area (ac)",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.97,
+      "reason": "Area (ac) is land area in acres, matching the schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Valor $",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.95,
+      "reason": "Valor $ is payment value in dollars.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Doc Storage / Archivo",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.97,
+      "reason": "Doc Storage / Archivo is where paper documents are stored.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Comments / Notas",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.97,
+      "reason": "Comments / Notas is a general comments column.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Truck Access Y/N",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Truck Access Y/N is internal tracking info; unclear if it appears on reports.",
+      "needs_human": true,
+      "question": "Does the Truck Access Y/N column appear on any reports sent to others?"
+    },
+    {
+      "column_name": "Survey Done / Topografía",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Survey Done / Topografía is an internal tracking date; unclear if reported.",
+      "needs_human": true,
+      "question": "Does the Survey Done / Topografía date appear on any reports sent to others?"
+    },
+    {
+      "column_name": "Docs Rec'd",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Docs Rec'd is an internal tracking date; unclear if reported.",
+      "needs_human": true,
+      "question": "Does the Docs Rec'd date appear on any reports sent to others?"
+    },
+    {
+      "column_name": "Aviso al Propietario",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Aviso al Propietario (owner notice) is an internal tracking date; unclear if reported.",
+      "needs_human": true,
+      "question": "Does the Aviso al Propietario (owner notice) date appear on any reports sent to others?"
+    }
+  ]
+}

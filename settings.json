@@ -1,0 +1,17 @@
+{
+  "model": "claude",
+  "mode": "headers_only",
+  "instructions_version": 2,
+  "confidence_limit": 0.7,
+  "max_retries": 2,
+  "local_engine": "basalt",
+  "context_size": 65536,
+  "engines": [
+    {"name": "strata", "version": "app 0.2.44, engine q4_lite 0.1.83", "url": "http://127.0.0.1:8070", "model": "qwen4-35b-a3b-compact"},
+    {"name": "basalt", "version": "0.10.0", "url": "http://127.0.0.1:8080", "model": "Qwen4-35B-A3B"},
+    {"name": "unsloth", "version": "0.1.9.42-beta", "url": "http://127.0.0.1:8060", "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_S"}
+  ],
+  "local_options": {"temperature": 0, "reasoning_effort": "none", "max_tokens": 8000},
+  "claude_model": "claude-sonnet-5-6",
+  "claude_effort": "medium"
+}

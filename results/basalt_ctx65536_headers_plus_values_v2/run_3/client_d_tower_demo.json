@@ -1,0 +1,198 @@
+{
+  "source_file": "client_d_tower_demo.xlsx",
+  "date": "2026-12-27T15:11:21-06:00",
+  "run_number": 3,
+  "engine": "basalt",
+  "engine_version": "0.10.0",
+  "model_name": "Qwen4-35B-A3B",
+  "context_size": 65536,
+  "mode": "headers_plus_values",
+  "instructions_version": 2,
+  "local_options": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8080"
+  },
+  "instructions_sha256": "e164ae08b86833da8e2d5b2a1d932907d006c884d70d844f431ce4e56294b628",
+  "file_sha256": "2fdcee8a928002dc585fe439d6cd6d3e3189493a51e6d9763f5caa97ff6e03dc",
+  "request_sha256": "d9435892350d89b5e9f6020707ecb6b78fb4b9c145fd130515e05cfb65fe0f80",
+  "git_commit": "762a851",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 15.93,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Site Ref",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Looks like the client's own site reference code, not a schema field.",
+      "needs_human": true,
+      "question": "Is 'Site Ref' your own internal reference for the site, or is it the project number used in the system?"
+    },
+    {
+      "column_name": "Job Code",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Looks like the client's own job tracking code, not a schema field.",
+      "needs_human": true,
+      "question": "Is 'Job Code' your own internal job reference, or is it the project number used in the system?"
+    },
+    {
+      "column_name": "Lease No.",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Looks like the client's own lease reference number, not a schema field.",
+      "needs_human": true,
+      "question": "Is 'Lease No.' your own internal reference for the lease, or is it the project number used in the system?"
+    },
+    {
+      "column_name": "Tracking #",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Numeric tracking number, likely the client's own internal reference.",
+      "needs_human": true,
+      "question": "Is 'Tracking #' your own internal reference number, or is it the project number used in the system?"
+    },
+    {
+      "column_name": "Folio",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "Folio is a land title registration number, useful for internal tracking but not in the schema.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Program Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.95,
+      "reason": "Program Name holds the project name, matching the schema field project_name.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Instrument",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "Instrument holds the kind of agreement (Lease, Easement, Option), matching agreement_type.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Standing",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.95,
+      "reason": "Standing holds the current status (Signed, Expired), matching agreement_status.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Executed On",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.95,
+      "reason": "Executed On is the date the agreement was signed, matching date_signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Commences",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.95,
+      "reason": "Commences is the date the agreement starts, matching effective_date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Lapses",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.95,
+      "reason": "Lapses is the date the agreement ends, matching expiry_date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Grantor",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.95,
+      "reason": "Grantor is the landowner who grants the agreement, matching landowner_name.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Grantor Tel",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.95,
+      "reason": "Grantor Tel is the landowner's phone number, matching landowner_phone.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Parcel Location",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.97,
+      "reason": "Parcel Location holds Alberta land descriptions in standard format, matching land_legal_description.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Compound (ha)",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.95,
+      "reason": "Compound (ha) is land area in hectares; the system converts to acres on import.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Field Tech",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Field Tech is internal staff assignment, not part of the agreement schema.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tower Height (m)",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Tower Height is physical site data that may appear on reports but has no schema field.",
+      "needs_human": true,
+      "question": "Does 'Tower Height (m)' need to appear on reports sent to others, or is it only for internal tracking?"
+    },
+    {
+      "column_name": "Renewal Reminder",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.8,
+      "reason": "Renewal Reminder is an internal scheduling date, not part of the agreement schema.",
+      "needs_human": false,
+      "question": null
+    }
+  ]
+}

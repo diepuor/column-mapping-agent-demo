@@ -1,0 +1,175 @@
+{
+  "source_file": "client_a_maple_demo.xlsx",
+  "date": "2026-12-23T15:09:30-06:00",
+  "engine": "claude",
+  "model_name": "claude-sonnet-5-6",
+  "mode": "headers_plus_values",
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "claude_effort": "medium"
+  },
+  "calls": [
+    {
+      "seconds": 10.66,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "File No.",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "The client's own file code. It is not the system record id, and it may appear on reports.",
+      "needs_human": true,
+      "question": "Is File No. printed on reports sent to others, or only used inside your team?"
+    },
+    {
+      "column_name": "Project Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.99,
+      "reason": "Holds project names.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tipo de Acuerdo",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.98,
+      "reason": "Spanish for agreement type. Values are mixed English and Spanish (Servidumbre means Easement).",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.97,
+      "reason": "Shows where each agreement stands.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Date Signed",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.99,
+      "reason": "Date the agreement was signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Effective Date",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.99,
+      "reason": "Date the agreement starts.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Vencimiento",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.97,
+      "reason": "Spanish for expiry date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Landowner",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.98,
+      "reason": "Names of land owners.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Phone",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.93,
+      "reason": "Phone numbers, most likely the landowner's.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Legal Land Description",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.99,
+      "reason": "Alberta legal land locations.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Acres",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.98,
+      "reason": "Land size in acres, the same unit the system stores.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Monto (CAD)",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.95,
+      "reason": "Spanish for amount, in Canadian dollars.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Physical File Location",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.98,
+      "reason": "Where the paper files are kept.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Crew Lead",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.68,
+      "reason": "The crew lead looks like internal work tracking.",
+      "needs_human": true,
+      "question": "Is Crew Lead printed on any report sent to others?"
+    },
+    {
+      "column_name": "Construction Started",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "A project milestone date that is not in the schema and is likely to be reported.",
+      "needs_human": true,
+      "question": "Is the Construction Started date printed on reports sent to others?"
+    },
+    {
+      "column_name": "Documents Received",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "The date documents arrived looks like internal tracking.",
+      "needs_human": true,
+      "question": "Is the Documents Received date printed on reports, or only used inside your team?"
+    },
+    {
+      "column_name": "Fecha de Inspección",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.55,
+      "reason": "Spanish for inspection date. It is not in the schema and may be reported.",
+      "needs_human": true,
+      "question": "Is the inspection date (Fecha de Inspección) printed on reports sent to others?"
+    }
+  ]
+}

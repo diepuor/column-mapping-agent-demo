@@ -1,0 +1,166 @@
+{
+  "source_file": "client_c_norte_demo.xlsx",
+  "date": "2026-12-23T15:09:19-06:00",
+  "engine": "claude",
+  "model_name": "claude-sonnet-5-6",
+  "mode": "headers_only",
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "claude_effort": "medium"
+  },
+  "calls": [
+    {
+      "seconds": 11.05,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Ref #",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "Client's own reference code, not the system record id.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "PROYECTO",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.97,
+      "reason": "Proyecto means project.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Agmt Type",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "Short for agreement type.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Estado",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.9,
+      "reason": "Estado here most likely means status.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Signed / Firmado",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.97,
+      "reason": "Date the agreement was signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Vence",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.93,
+      "reason": "Vence means expires.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Owner Name",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.95,
+      "reason": "Name of the land owner.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "LSD/Qtr-Sec-Twp-Rge-Mer",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.97,
+      "reason": "Alberta legal land location.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Area (ac)",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.97,
+      "reason": "Land area in acres.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Valor $",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.65,
+      "reason": "Likely the payment, but it could be another value, such as land value.",
+      "needs_human": true,
+      "question": "Is \"Valor $\" the amount paid under the agreement, in Canadian dollars?"
+    },
+    {
+      "column_name": "Doc Storage / Archivo",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.95,
+      "reason": "Where the documents are stored.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Comments / Notas",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.97,
+      "reason": "General comments column.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Truck Access Y/N",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "Site access detail, likely for internal use only.",
+      "needs_human": true,
+      "question": "Is \"Truck Access\" printed on any report you send to others?"
+    },
+    {
+      "column_name": "Survey Done / Topografía",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.55,
+      "reason": "Likely internal progress tracking, but survey status may be reported.",
+      "needs_human": true,
+      "question": "Is \"Survey Done\" printed on any report you send to others?"
+    },
+    {
+      "column_name": "Docs Rec'd",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.68,
+      "reason": "Likely an internal checklist for documents received.",
+      "needs_human": true,
+      "question": "Is \"Docs Rec'd\" printed on any report you send to others?"
+    },
+    {
+      "column_name": "Aviso al Propietario",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.5,
+      "reason": "Notice to the owner may mean a notice must be sent, or only records one.",
+      "needs_human": true,
+      "question": "For \"Aviso al Propietario\", should the system send or remind you to send a notice to the owner, or only record it?"
+    }
+  ]
+}

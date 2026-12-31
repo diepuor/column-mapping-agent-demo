@@ -1,0 +1,197 @@
+{
+  "source_file": "client_b_rio_demo.xlsx",
+  "date": "2026-12-27T13:26:03-06:00",
+  "run_number": 1,
+  "engine": "unsloth",
+  "engine_version": "0.1.9.42-beta",
+  "model_name": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_S",
+  "context_size": 65536,
+  "mode": "headers_plus_values",
+  "local_options": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8060"
+  },
+  "instructions_sha256": "0a5f96a481bda205527951b658e5a2a48d21c2f1801777729d72f3c6196b8467",
+  "file_sha256": "9ae8a9c313bab0a5f32ccc67dc5693459392874bee832a5974c80cf242f82ec1",
+  "request_sha256": "9dc00ff6583d89fdef1e5540ecc51736f37da366609406bd137032b652f8569f",
+  "git_commit": "3321bc0",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 24.2,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Nombre del Proyecto",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.98,
+      "reason": "\"Nombre del Proyecto\" is Spanish for project name.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Código",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "Client's own reference code; the system creates its own record id, so this is internal tracking only.",
+      "needs_human": true,
+      "question": "Is this code ever printed on reports sent to others, or is it just your internal reference?"
+    },
+    {
+      "column_name": "Tipo de Contrato",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "\"Tipo de Contrato\" is Spanish for agreement/contract type.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.97,
+      "reason": "\"Status\" matches the schema field for where the agreement stands.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Firma",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.97,
+      "reason": "\"Fecha de Firma\" is Spanish for date signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Vigencia",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.95,
+      "reason": "\"Inicio de Vigencia\" means start of validity, which is the effective date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Propietario",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.96,
+      "reason": "\"Propietario\" is Spanish for owner/landowner.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Teléfono",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.97,
+      "reason": "\"Teléfono\" is Spanish for phone number.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Descripción Legal (LLD)",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.98,
+      "reason": "Explicitly labelled as LLD and values match the Alberta land description format.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Hectáreas",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.95,
+      "reason": "\"Hectáreas\" is hectares; schema stores acres but converts on import.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Pago CAD",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.97,
+      "reason": "\"Pago CAD\" is Spanish for payment in Canadian dollars.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Payment Frequency",
+      "bucket": "match",
+      "target_field": "payment_frequency",
+      "confidence": 0.96,
+      "reason": "\"Payment Frequency\" matches the schema field directly.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Ubicación Física",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.95,
+      "reason": "\"Ubicación Física\" (physical location) with archive/box values matches document storage location.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Observaciones",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.93,
+      "reason": "\"Observaciones\" is Spanish for observations/notes; values are general comments.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Color de Carpeta",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.82,
+      "reason": "Folder colour is an internal office tracking detail, not agreement information.",
+      "needs_human": true,
+      "question": "Is the folder colour ever shown on reports sent to others?"
+    },
+    {
+      "column_name": "Inicio de Construcción",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.72,
+      "reason": "\"Inicio de Construcción\" (construction start date) is not in the schema but looks like real project data that may appear on reports.",
+      "needs_human": true,
+      "question": "Should the construction start date appear on reports sent to others?"
+    },
+    {
+      "column_name": "Documentos Recibidos",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "\"Documentos Recibidos\" (date documents were received) is not in the schema; unclear if it is reported.",
+      "needs_human": true,
+      "question": "Is the date documents were received shown on any reports sent to others?"
+    },
+    {
+      "column_name": "Sent to Finance",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "\"Sent to Finance\" records that an action (sending to finance) has occurred; this is a side effect, not just stored info.",
+      "needs_human": true,
+      "question": "Should the system automatically notify or send something to finance when this date is set?"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "source_file": "client_a_maple_demo.xlsx",
+  "date": "2026-12-27T13:01:34-06:00",
+  "run_number": 3,
+  "engine": "strata",
+  "engine_version": "app 0.2.44, engine q4_lite 0.1.83",
+  "model_name": "qwen4-35b-a3b-compact",
+  "context_size": 65536,
+  "mode": "headers_only",
+  "local_options": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8070"
+  },
+  "instructions_sha256": "0a5f96a481bda205527951b658e5a2a48d21c2f1801777729d72f3c6196b8467",
+  "file_sha256": "54ae31438e34167cf0d0a3e11c178500a33c06a8f70f8f0dd2768226b9abcd26",
+  "request_sha256": "98e6824c77109390e956e6449cc5491606fdc92695ced77914ce55421e106dc1",
+  "git_commit": "3321bc0",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 18.04,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "File No.",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Client's own file reference number, not the system's record id.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Project Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.98,
+      "reason": "Directly matches the project name field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tipo de Acuerdo",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "Spanish for 'Type of Agreement', matches agreement_type.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.95,
+      "reason": "Status of the agreement, matches agreement_status.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Date Signed",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.98,
+      "reason": "Directly matches the date signed field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Effective Date",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.98,
+      "reason": "Directly matches the effective date field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Vencimiento",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.95,
+      "reason": "Spanish for 'Expiry Date', matches expiry_date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Landowner",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.95,
+      "reason": "Name of the landowner, matches landowner_name.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Phone",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.95,
+      "reason": "Phone number of the landowner, matches landowner_phone.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Legal Land Description",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.98,
+      "reason": "Directly matches the legal land description field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Acres",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.98,
+      "reason": "Acres is the land area measurement, matches land_area.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Monto (CAD)",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.95,
+      "reason": "Spanish for 'Amount (CAD)', matches payment_amount_cad.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Physical File Location",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.95,
+      "reason": "Physical file location matches document_location.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Crew Lead",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.7,
+      "reason": "Internal tracking of who leads the crew; not a schema field and likely not on reports.",
+      "needs_human": true,
+      "question": "Is the Crew Lead name printed on any reports sent to others?"
+    },
+    {
+      "column_name": "Construction Started",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Construction starting is an event that likely triggers a status or date change in the system.",
+      "needs_human": true,
+      "question": "Should marking 'Construction Started' automatically update the agreement status or set a date?"
+    },
+    {
+      "column_name": "Documents Received",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Marking documents as received is an action that likely triggers a workflow step or status change.",
+      "needs_human": true,
+      "question": "Should marking 'Documents Received' trigger a status update or any other action in the system?"
+    },
+    {
+      "column_name": "Fecha de Inspección",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "Spanish for 'Inspection Date'; internal tracking of when an inspection occurred, not in schema.",
+      "needs_human": true,
+      "question": "Is the inspection date shown on any reports sent to others?"
+    }
+  ]
+}

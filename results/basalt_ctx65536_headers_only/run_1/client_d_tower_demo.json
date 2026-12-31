@@ -1,0 +1,198 @@
+{
+  "source_file": "client_d_tower_demo.xlsx",
+  "date": "2026-12-27T15:03:39-06:00",
+  "run_number": 1,
+  "engine": "basalt",
+  "engine_version": "0.10.0",
+  "model_name": "Qwen4-35B-A3B",
+  "context_size": 65536,
+  "mode": "headers_only",
+  "instructions_version": 1,
+  "local_options": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8080"
+  },
+  "instructions_sha256": "0a5f96a481bda205527951b658e5a2a48d21c2f1801777729d72f3c6196b8467",
+  "file_sha256": "2fdcee8a928002dc585fe439d6cd6d3e3189493a51e6d9763f5caa97ff6e03dc",
+  "request_sha256": "bae2a5ecf94ae76af7e382c3ea21c3861743b2bf4d850caedc7f50000cb8b230",
+  "git_commit": "762a851",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 18.38,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Site Ref",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Internal site reference code, not a schema field and not typically reported.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Job Code",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Internal job tracking code, not a schema field and not typically reported.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Lease No.",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "Lease number is an internal reference, not the same as project_name or agreement_type.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tracking #",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Tracking number is an internal reference code, not a schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Folio",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.7,
+      "reason": "Folio is a land title registry reference; it is not the same as the legal description format in the schema.",
+      "needs_human": true,
+      "question": "Is the Folio number printed on any reports you send to others, or is it only for internal tracking?"
+    },
+    {
+      "column_name": "Program Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.9,
+      "reason": "Program Name is the name of the project or program.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Instrument",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.9,
+      "reason": "Instrument refers to the kind of legal agreement (e.g., lease, easement).",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Standing",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.92,
+      "reason": "Standing describes where the agreement stands (status).",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Executed On",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.93,
+      "reason": "Executed On is the date the agreement was signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Commences",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.93,
+      "reason": "Commences is the date the agreement starts.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Lapses",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.93,
+      "reason": "Lapses is the date the agreement ends.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Grantor",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.92,
+      "reason": "Grantor is the landowner who grants the agreement.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Grantor Tel",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.93,
+      "reason": "Grantor Tel is the landowner's phone number.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Parcel Location",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.9,
+      "reason": "Parcel Location describes the land location, matching the legal description field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Compound (ha)",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.92,
+      "reason": "Compound (ha) is the land size in hectares; the system converts to acres on import.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Field Tech",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Field Tech is the internal staff member assigned; not a schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tower Height (m)",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.7,
+      "reason": "Tower Height is physical site data not in the schema; likely appears on reports sent to others.",
+      "needs_human": true,
+      "question": "Is Tower Height (m) printed on any reports you send to others, or is it only for internal tracking?"
+    },
+    {
+      "column_name": "Renewal Reminder",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Renewal Reminder implies an action (sending a reminder), not just storing information.",
+      "needs_human": false,
+      "question": null
+    }
+  ]
+}

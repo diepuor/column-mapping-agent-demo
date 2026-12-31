@@ -1,0 +1,176 @@
+{
+  "source_file": "client_c_norte_demo.xlsx",
+  "date": "2026-12-27T15:15:55-06:00",
+  "run_number": 3,
+  "engine": "claude",
+  "engine_version": "2.1.358 (Claude Code)",
+  "model_name": "claude-sonnet-5-6",
+  "context_size": "not set by us",
+  "mode": "headers_only",
+  "instructions_version": 2,
+  "local_options": null,
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "claude_effort": "medium"
+  },
+  "instructions_sha256": "e164ae08b86833da8e2d5b2a1d932907d006c884d70d844f431ce4e56294b628",
+  "file_sha256": "52aff7cca98c9a9fe1a6fee1524c16da65ededc6f6cb90a0bcaf44e3416e0c92",
+  "request_sha256": "adaa339aeb1807b04f8141f5e632b1c8af8fea9529fedf4d085466597e78108c",
+  "git_commit": "762a851",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 12.14,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Ref #",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Looks like your own reference code, but it could be a project number.",
+      "needs_human": true,
+      "question": "Is \"Ref #\" your own row or file reference, or is it the project number?"
+    },
+    {
+      "column_name": "PROYECTO",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.92,
+      "reason": "\"Proyecto\" means project.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Agmt Type",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "Short for agreement type.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Estado",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.9,
+      "reason": "\"Estado\" here most likely means the agreement status.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Signed / Firmado",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.97,
+      "reason": "Date the agreement was signed, in both languages.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Vence",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.93,
+      "reason": "\"Vence\" means expires.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Owner Name",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.94,
+      "reason": "Name of the land owner.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "LSD/Qtr-Sec-Twp-Rge-Mer",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.98,
+      "reason": "Alberta legal land location format.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Area (ac)",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.97,
+      "reason": "Land area in acres.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Valor $",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.75,
+      "reason": "Likely the payment amount, but \"Valor\" could also mean another value, such as land value.",
+      "needs_human": true,
+      "question": "Is \"Valor $\" the amount paid under the agreement, in Canadian dollars?"
+    },
+    {
+      "column_name": "Doc Storage / Archivo",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.95,
+      "reason": "Where the documents are stored.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Comments / Notas",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.97,
+      "reason": "General comments column.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Truck Access Y/N",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "Not in the schema and looks like internal site information.",
+      "needs_human": true,
+      "question": "Is \"Truck Access\" printed on reports sent to others, or only used internally?"
+    },
+    {
+      "column_name": "Survey Done / Topografía",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.55,
+      "reason": "Looks like internal progress tracking, but survey status might be reported.",
+      "needs_human": true,
+      "question": "Is \"Survey Done\" printed on reports sent to others, or only used internally?"
+    },
+    {
+      "column_name": "Docs Rec'd",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.68,
+      "reason": "Looks like an internal checklist for documents received.",
+      "needs_human": true,
+      "question": "Is \"Docs Rec'd\" printed on reports sent to others, or only used internally?"
+    },
+    {
+      "column_name": "Aviso al Propietario",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.55,
+      "reason": "\"Notice to the owner\" suggests a notice must be sent, but it may only record one already sent.",
+      "needs_human": true,
+      "question": "Should the system send or remind you to send a notice to the owner, or does this column only record it (and is it printed on reports)?"
+    }
+  ]
+}

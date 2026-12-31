@@ -1,0 +1,70 @@
+﻿source_file,column_name,bucket,target_field,unsure,reason
+client_a_maple_demo.xlsx,File No.,new_field,project_number,Y,Client reference or project number: ask the client
+client_a_maple_demo.xlsx,Project Name,match,project_name,,
+client_a_maple_demo.xlsx,Tipo de Acuerdo,match,agreement_type,,
+client_a_maple_demo.xlsx,Status,match,agreement_status,,
+client_a_maple_demo.xlsx,Date Signed,match,date_signed,,
+client_a_maple_demo.xlsx,Effective Date,match,effective_date,,
+client_a_maple_demo.xlsx,Fecha de Vencimiento,match,expiry_date,,
+client_a_maple_demo.xlsx,Landowner,match,landowner_name,,
+client_a_maple_demo.xlsx,Phone,match,landowner_phone,,
+client_a_maple_demo.xlsx,Legal Land Description,match,land_legal_description,,
+client_a_maple_demo.xlsx,Acres,match,land_area,,
+client_a_maple_demo.xlsx,Monto (CAD),match,payment_amount_cad,,
+client_a_maple_demo.xlsx,Physical File Location,match,document_location,,
+client_a_maple_demo.xlsx,Crew Lead,custom_field,crew_lead,,
+client_a_maple_demo.xlsx,Construction Started,custom_field,construction_started,,
+client_a_maple_demo.xlsx,Documents Received,new_field,documents_received,,
+client_a_maple_demo.xlsx,Fecha de Inspección,custom_field,inspection_date,,
+client_b_rio_demo.xlsx,Nombre del Proyecto,match,project_name,,
+client_b_rio_demo.xlsx,Código,new_field,project_number,Y,Client reference or project number: ask the client
+client_b_rio_demo.xlsx,Tipo de Contrato,match,agreement_type,,
+client_b_rio_demo.xlsx,Status,match,agreement_status,,
+client_b_rio_demo.xlsx,Fecha de Firma,match,date_signed,,
+client_b_rio_demo.xlsx,Inicio de Vigencia,match,effective_date,,
+client_b_rio_demo.xlsx,Propietario,match,landowner_name,,
+client_b_rio_demo.xlsx,Teléfono,match,landowner_phone,,
+client_b_rio_demo.xlsx,Descripción Legal (LLD),match,land_legal_description,,
+client_b_rio_demo.xlsx,Hectáreas,match,land_area,,Hectares converted to acres on import; field renamed to the generic land_area
+client_b_rio_demo.xlsx,Pago CAD,match,payment_amount_cad,,
+client_b_rio_demo.xlsx,Payment Frequency,match,payment_frequency,,
+client_b_rio_demo.xlsx,Ubicación Física,match,document_location,,
+client_b_rio_demo.xlsx,Observaciones,match,notes,,
+client_b_rio_demo.xlsx,Color de Carpeta,custom_field,folder_color,,
+client_b_rio_demo.xlsx,Inicio de Construcción,custom_field,construction_started,,
+client_b_rio_demo.xlsx,Documentos Recibidos,new_field,documents_received,,
+client_b_rio_demo.xlsx,Sent to Finance,new_feature,sent_to_finance,,An action: checking the box stores the current date and notifies the finance team
+client_c_norte_demo.xlsx,Ref #,custom_field,reference_number,Y,Client internal reference or project number: ask the client
+client_c_norte_demo.xlsx,PROYECTO,match,project_name,,
+client_c_norte_demo.xlsx,Agmt Type,match,agreement_type,,
+client_c_norte_demo.xlsx,Estado,match,agreement_status,,
+client_c_norte_demo.xlsx,Signed / Firmado,match,date_signed,,
+client_c_norte_demo.xlsx,Vence,match,expiry_date,,
+client_c_norte_demo.xlsx,Owner Name,match,landowner_name,,
+client_c_norte_demo.xlsx,LSD/Qtr-Sec-Twp-Rge-Mer,match,land_legal_description,,
+client_c_norte_demo.xlsx,Area (ac),match,land_area,,
+client_c_norte_demo.xlsx,Valor $,match,payment_amount_cad,,
+client_c_norte_demo.xlsx,Doc Storage / Archivo,match,document_location,,
+client_c_norte_demo.xlsx,Comments / Notas,match,notes,,
+client_c_norte_demo.xlsx,Truck Access Y/N,custom_field,truck_access,,
+client_c_norte_demo.xlsx,Survey Done / Topografía,new_field,survey_completed,,Included in reports and important for Land Administrators
+client_c_norte_demo.xlsx,Docs Rec'd,new_field,documents_received,,
+client_c_norte_demo.xlsx,Aviso al Propietario,new_field,landowner_notified,,
+client_d_tower_demo.xlsx,Site Ref,new_field,project_number,Y,unique per site; could be the client's reference or the project number; ask the client
+client_d_tower_demo.xlsx,Job Code,custom_field,reference_number,,repeats for every row of one program; the client's own code
+client_d_tower_demo.xlsx,Lease No.,new_field,agreement_number,,clearly the number of the agreement; no such field in the schema
+client_d_tower_demo.xlsx,Tracking #,custom_field,reference_number,Y,unique number; could be internal tracking or the project number; ask the client
+client_d_tower_demo.xlsx,Folio,custom_field,reference_number,Y,file or registry number; could be the client's reference or the project number; ask the client
+client_d_tower_demo.xlsx,Program Name,match,project_name,,
+client_d_tower_demo.xlsx,Instrument,match,agreement_type,,
+client_d_tower_demo.xlsx,Standing,match,agreement_status,,
+client_d_tower_demo.xlsx,Executed On,match,date_signed,,
+client_d_tower_demo.xlsx,Commences,match,effective_date,,
+client_d_tower_demo.xlsx,Lapses,match,expiry_date,,
+client_d_tower_demo.xlsx,Grantor,match,landowner_name,,
+client_d_tower_demo.xlsx,Grantor Tel,match,landowner_phone,,
+client_d_tower_demo.xlsx,Parcel Location,match,land_legal_description,,
+client_d_tower_demo.xlsx,Compound (ha),match,land_area,,hectares converted on import
+client_d_tower_demo.xlsx,Field Tech,custom_field,field_technician,,internal tracking only
+client_d_tower_demo.xlsx,Tower Height (m),new_field,tower_height,,printed on reports to the landowner and the carrier
+client_d_tower_demo.xlsx,Renewal Reminder,new_feature,renewal_reminder,,an action that stores a date and notifies someone

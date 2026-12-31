@@ -1,0 +1,188 @@
+{
+  "source_file": "client_a_maple_demo.xlsx",
+  "date": "2026-12-27T13:30:25-06:00",
+  "run_number": 3,
+  "engine": "unsloth",
+  "engine_version": "0.1.9.42-beta",
+  "model_name": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_S",
+  "context_size": 65536,
+  "mode": "headers_plus_values",
+  "local_options": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8060"
+  },
+  "instructions_sha256": "0a5f96a481bda205527951b658e5a2a48d21c2f1801777729d72f3c6196b8467",
+  "file_sha256": "54ae31438e34167cf0d0a3e11c178500a33c06a8f70f8f0dd2768226b9abcd26",
+  "request_sha256": "81325455c1914ff57c7444444f4cf3432991087f8b4ef49989813e74f3801f9f",
+  "git_commit": "3321bc0",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 20.11,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "File No.",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Client's own file reference code; the system creates its own record id.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Project Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.97,
+      "reason": "Column name and values match the project_name schema field exactly.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tipo de Acuerdo",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.95,
+      "reason": "\"Tipo de Acuerdo\" is Spanish for \"Type of Agreement\", matching agreement_type.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.97,
+      "reason": "Status values like Signed and Expired match the agreement_status field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Date Signed",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.97,
+      "reason": "Column name and date values match the date_signed schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Effective Date",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.97,
+      "reason": "Column name and date values match the effective_date schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Vencimiento",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.95,
+      "reason": "\"Fecha de Vencimiento\" is Spanish for \"Expiry Date\", matching expiry_date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Landowner",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.97,
+      "reason": "Column holds landowner names, matching the landowner_name field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Phone",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.96,
+      "reason": "Phone numbers match the landowner_phone schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Legal Land Description",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.97,
+      "reason": "Values like 4-15-33-20-W4 match the Alberta land description format in the schema.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Acres",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.96,
+      "reason": "Column is named Acres and holds numeric acre values, matching land_area.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Monto (CAD)",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.95,
+      "reason": "\"Monto (CAD)\" is Spanish for \"Amount (CAD)\", matching payment_amount_cad.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Physical File Location",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.95,
+      "reason": "Physical file location values like cabinet/drawer match the document_location field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Crew Lead",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.72,
+      "reason": "Crew Lead is internal staffing info not in the schema; likely not on reports but unsure.",
+      "needs_human": true,
+      "question": "Is the Crew Lead name ever printed on any report sent to others?"
+    },
+    {
+      "column_name": "Construction Started",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Construction Started is not in the schema; unclear if it appears on reports or is internal tracking.",
+      "needs_human": true,
+      "question": "Is the Construction Started date shown on any report sent to others, or is it only for internal tracking?"
+    },
+    {
+      "column_name": "Documents Received",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Documents Received is not in the schema; unclear if it appears on reports or is internal tracking.",
+      "needs_human": true,
+      "question": "Is the Documents Received date shown on any report sent to others, or is it only for internal tracking?"
+    },
+    {
+      "column_name": "Fecha de Inspección",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "\"Fecha de Inspección\" (Inspection Date) is not in the schema; unclear if it appears on reports.",
+      "needs_human": true,
+      "question": "Is the Inspection Date shown on any report sent to others, or is it only for internal tracking?"
+    }
+  ]
+}

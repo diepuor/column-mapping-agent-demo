@@ -1,0 +1,178 @@
+{
+  "source_file": "client_a_maple_demo.xlsx",
+  "date": "2026-12-23T15:08:07-06:00",
+  "engine": "strata",
+  "model_name": "qwen4-35b-a3b-compact",
+  "mode": "headers_plus_values",
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8070",
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "calls": [
+    {
+      "seconds": 16.89,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "File No.",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Client's own file reference code, not the system's record id.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Project Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.98,
+      "reason": "Name of the project, directly matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tipo de Acuerdo",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "Spanish for 'Type of Agreement', values are agreement kinds.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.97,
+      "reason": "Status of the agreement, matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Date Signed",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.98,
+      "reason": "Date the agreement was signed, matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Effective Date",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.98,
+      "reason": "Date the agreement starts, matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Vencimiento",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.97,
+      "reason": "Spanish for 'Expiry Date', matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Landowner",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.97,
+      "reason": "Name of the landowner, matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Phone",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.97,
+      "reason": "Phone number of the landowner, matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Legal Land Description",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.98,
+      "reason": "Alberta land location description, matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Acres",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.98,
+      "reason": "Size of land in acres, matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Monto (CAD)",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.97,
+      "reason": "Spanish for 'Amount (CAD)', payment in Canadian dollars.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Physical File Location",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.95,
+      "reason": "Physical storage location of paper documents, matches schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Crew Lead",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.8,
+      "reason": "Internal tracking of which crew lead is assigned; not in schema.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Construction Started",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Construction start date is not in the schema but likely appears on reports.",
+      "needs_human": true,
+      "question": "Should the construction start date appear on reports sent to others?"
+    },
+    {
+      "column_name": "Documents Received",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Date documents were received is not in the schema but likely appears on reports.",
+      "needs_human": true,
+      "question": "Should the documents received date appear on reports sent to others?"
+    },
+    {
+      "column_name": "Fecha de Inspección",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Spanish for 'Inspection Date' is not in the schema but likely appears on reports.",
+      "needs_human": true,
+      "question": "Should the inspection date appear on reports sent to others?"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Made-up list: which schema fields can be used in reports.",
+  "reportable": {
+    "record_id": true,
+    "project_name": true,
+    "agreement_type": true,
+    "agreement_status": true,
+    "date_signed": true,
+    "effective_date": true,
+    "expiry_date": true,
+    "landowner_name": true,
+    "landowner_phone": false,
+    "land_legal_description": true,
+    "land_area": true,
+    "payment_amount_cad": false,
+    "payment_frequency": false,
+    "document_location": false,
+    "notes": false
+  }
+}

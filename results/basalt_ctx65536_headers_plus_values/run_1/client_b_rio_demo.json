@@ -1,0 +1,197 @@
+{
+  "source_file": "client_b_rio_demo.xlsx",
+  "date": "2026-12-27T13:13:16-06:00",
+  "run_number": 1,
+  "engine": "basalt",
+  "engine_version": "0.10.0",
+  "model_name": "Qwen4-35B-A3B",
+  "context_size": 65536,
+  "mode": "headers_plus_values",
+  "local_options": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8080"
+  },
+  "instructions_sha256": "0a5f96a481bda205527951b658e5a2a48d21c2f1801777729d72f3c6196b8467",
+  "file_sha256": "9ae8a9c313bab0a5f32ccc67dc5693459392874bee832a5974c80cf242f82ec1",
+  "request_sha256": "9dc00ff6583d89fdef1e5540ecc51736f37da366609406bd137032b652f8569f",
+  "git_commit": "3321bc0",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 15.87,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Nombre del Proyecto",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.99,
+      "reason": "\"Nombre del Proyecto\" is Spanish for \"Project Name\".",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Código",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.95,
+      "reason": "Client's own reference code; the system creates its own record id.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tipo de Contrato",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.99,
+      "reason": "\"Tipo de Contrato\" is Spanish for \"Agreement Type\".",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.99,
+      "reason": "\"Status\" maps directly to agreement status.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Firma",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.99,
+      "reason": "\"Fecha de Firma\" is Spanish for \"Date Signed\".",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Vigencia",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.98,
+      "reason": "\"Inicio de Vigencia\" means the start/effective date of the agreement.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Propietario",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.99,
+      "reason": "\"Propietario\" is Spanish for \"Owner\".",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Teléfono",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.99,
+      "reason": "\"Teléfono\" is Spanish for \"Phone\".",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Descripción Legal (LLD)",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.99,
+      "reason": "\"Descripción Legal (LLD)\" is the legal land description.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Hectáreas",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.97,
+      "reason": "\"Hectáreas\" is hectares; the system converts to acres on import.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Pago CAD",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.99,
+      "reason": "\"Pago CAD\" is the payment amount in Canadian dollars.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Payment Frequency",
+      "bucket": "match",
+      "target_field": "payment_frequency",
+      "confidence": 0.99,
+      "reason": "\"Payment Frequency\" maps directly to the schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Ubicación Física",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.98,
+      "reason": "\"Ubicación Física\" is the physical storage location of documents.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Observaciones",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.97,
+      "reason": "\"Observaciones\" is a general comments/observations column.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Color de Carpeta",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.95,
+      "reason": "Folder color is an internal office tracking detail, not reported.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Construcción",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Construction start date is not in the schema; unclear if it appears on reports.",
+      "needs_human": true,
+      "question": "Is the construction start date (Inicio de Construcción) printed on any reports sent to others?"
+    },
+    {
+      "column_name": "Documentos Recibidos",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Date documents were received is not in the schema; unclear if it appears on reports.",
+      "needs_human": true,
+      "question": "Is the date documents were received (Documentos Recibidos) printed on any reports sent to others?"
+    },
+    {
+      "column_name": "Sent to Finance",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "\"Sent to Finance\" implies an action (sending records to the finance department), not just stored data.",
+      "needs_human": false,
+      "question": null
+    }
+  ]
+}

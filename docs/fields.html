@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our fields</title>
+<style>
+  @view-transition { navigation: auto; }
+  :root { --bg:#0f1115; --surface:#161920; --raised:#1d212a; --line:rgba(232,234,237,.1); --text:#e8eaed; --text2:#a3aab6; --muted:#8b93a0; --accent:#e5b567; --match:#6fbf8b; --low:#d98080; }
+  * { box-sizing:border-box; }
+  html { -webkit-font-smoothing:antialiased; }
+  body { margin:0; padding:32px 24px 64px; background:var(--bg); color:var(--text); font:400 16px/24px "Segoe UI", system-ui, Arial, sans-serif; }
+  main { max-width:1040px; margin:0 auto; }
+  .back { display:inline-block; color:var(--text2); font-size:14px; line-height:20px; text-decoration:none; margin-bottom:16px; border-radius:4px; }
+  .back:hover { color:var(--text); }
+  h1 { margin:0 0 8px; font-size:32px; line-height:40px; font-weight:600; }
+  .lead { color:var(--text2); max-width:640px; margin:0 0 24px; text-wrap:pretty; }
+  .note { background:rgba(229,181,103,.08); border-left:2px solid var(--accent); border-radius:4px 8px 8px 4px; padding:12px 16px; margin:0 0 24px; font-size:15px; line-height:24px; max-width:760px; }
+  .note b { color:var(--accent); font-weight:500; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; align-items:center; }
+  button, select, input { font:inherit; font-size:14px; line-height:20px; border-radius:8px; border:1px solid var(--line); background:var(--raised); color:var(--text); padding:8px 12px; }
+  button { cursor:pointer; min-height:40px; transition:background-color .12s ease-out, transform .12s ease-out; }
+  button:hover { background:#252a35; }
+  button:active { transform:scale(.97); }
+  button.primary { background:var(--text); color:#111; border-color:var(--text); font-weight:500; }
+  button.primary:hover { background:#fff; }
+  button.quiet { background:none; color:var(--text2); }
+  button.quiet:hover { color:var(--low); background:rgba(217,128,128,.1); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .msg { color:var(--accent); font-size:14px; min-height:20px; margin:0 0 8px; }
+  .head, .frow { display:grid; grid-template-columns:minmax(160px,220px) minmax(0,1fr) 88px 112px 88px; gap:12px; align-items:start; }
+  .frow input[type=text], .frow select { min-height:40px; }
+  .frow .type { display:flex; align-items:center; min-height:40px; }
+  .head { color:var(--muted); font-size:13px; line-height:20px; padding:0 20px 8px; }
+  .frow { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 20px; margin-bottom:8px; }
+  .frow.locked { background:transparent; border-style:dashed; }
+  .frow input[type=text] { width:100%; }
+  .meta { color:var(--muted); font-size:13px; line-height:20px; margin-top:4px; }
+  .tag { display:inline-block; color:var(--accent); font-size:12px; line-height:16px; }
+  label.check { display:inline-flex; align-items:center; gap:8px; font-size:14px; cursor:pointer; min-height:40px; }
+  input[type=checkbox] { width:18px; height:18px; padding:0; accent-color:var(--match); }
+  .type { color:var(--text2); font-size:14px; }
+  footer { color:var(--muted); font-size:13px; line-height:20px; margin-top:24px; max-width:640px; }
+  @media (max-width: 860px) { .head { display:none; } .frow { grid-template-columns:minmax(0,1fr); gap:8px; } }
+  @media (prefers-reduced-motion: reduce) { button { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">&larr; Back to files</a>
+  <h1>Our fields</h1>
+  <p class="lead">These are the fields the agent can put each client column into. Rename, add or remove fields so the list matches how your product works.</p>
+  <div class="note"><b>Edits do not re-run the agent.</b> They stay in this browser and change your reviews only. The agent&rsquo;s saved answers do not change. If you rename a field, rows that pointed to it follow the new name. If you remove a field, the rows that pointed to it go back to Needs attention.</div>
+  <div class="tools">
+    <button class="primary" id="add" type="button">Add a field</button>
+    <button id="export" type="button">Export the list (CSV)</button>
+    <button class="quiet" id="reset" type="button">Reset to original</button>
+  </div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div class="head"><span>Field name</span><span>What it means</span><span>Type</span><span>On reports</span><span></span></div>
+  <div id="list"></div>
+  <footer>&ldquo;On reports&rdquo; means the field may be printed on reports sent to others. The original list is read from schema.json and exposed_fields.json, which this page never changes. All data is made up.</footer>
+</main>
+<script>
+const ORIGINAL = {"fields": [{"name": "record_id", "meaning": "Created by the system for each row. It is never taken from a client file.", "type": "text", "required": true, "reportable": true}, {"name": "project_name", "meaning": "Name of the project", "type": "text", "required": true, "reportable": true}, {"name": "agreement_type", "meaning": "Kind of agreement", "type": "text", "required": true, "reportable": true}, {"name": "agreement_status", "meaning": "Where the agreement stands", "type": "text", "required": true, "reportable": true}, {"name": "date_signed", "meaning": "Day the agreement was signed; empty for drafts", "type": "date", "required": false, "reportable": true}, {"name": "effective_date", "meaning": "Day the agreement starts", "type": "date", "required": false, "reportable": true}, {"name": "expiry_date", "meaning": "Day the agreement ends", "type": "date", "required": false, "reportable": true}, {"name": "landowner_name", "meaning": "Owner of the land", "type": "text", "required": true, "reportable": true}, {"name": "landowner_phone", "meaning": "Owner's phone number", "type": "text", "required": false, "reportable": false}, {"name": "land_legal_description", "meaning": "Alberta land location, for example 4-15-33-20-W4 or NW-8-45-8-W5", "type": "text", "required": true, "reportable": true}, {"name": "land_area", "meaning": "Size of the land, stored in acres. Values in hectares are converted on import.", "type": "number", "required": false, "reportable": true}, {"name": "payment_amount_cad", "meaning": "Payment in Canadian dollars", "type": "number", "required": false, "reportable": false}, {"name": "payment_frequency", "meaning": "How often the payment is made", "type": "text", "required": false, "reportable": false}, {"name": "document_location", "meaning": "Where the paper documents are stored", "type": "text", "required": false, "reportable": false}, {"name": "notes", "meaning": "Anything else", "type": "text", "required": false, "reportable": false}]}.fields.map((f) => Object.assign({ id: f.name, history: [] }, f));
+const LOCKED = ORIGINAL[0];  // record_id: created by the system, never edited or offered as a choice
+const KEY = "mapping-fields:v1";
+const copy = () => JSON.parse(JSON.stringify(ORIGINAL.slice(1)));
+let fields;
+try { const s = JSON.parse(localStorage.getItem(KEY)); fields = s && Array.isArray(s.fields) ? s.fields : copy(); } catch (e) { fields = copy(); }
+const save = () => localStorage.setItem(KEY, JSON.stringify({ fields }));
+const say = (t) => { document.getElementById("msg").textContent = t; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const original = (f) => ORIGINAL.find((o) => o.id === f.id);
+
+function row(f, index) {
+  const r = el("div", "frow"), name = el("div"), nm = el("input");
+  nm.type = "text"; nm.value = f.name; nm.setAttribute("aria-label", "Field name");
+  nm.onchange = () => {
+    const v = nm.value.trim();
+    if (!v) { say("A field needs a name."); nm.value = f.name; return; }
+    if (v !== f.name && (v === LOCKED.name || fields.some((o) => o !== f && o.name === v))) { say("\u201c" + v + "\u201d is already used."); nm.value = f.name; return; }
+    if (v !== f.name) { f.history = (f.history || []).concat(f.name); f.name = v; save(); say("Renamed. Rows that used the old name follow the new one."); render(); }
+  };
+  name.append(nm);
+  if (f.id === null) name.append(el("div", "meta tag", "New field"));
+  else if (f.name !== f.id) name.append(el("div", "meta", "Originally " + f.id));
+  const meaning = el("input"); meaning.type = "text"; meaning.value = f.meaning; meaning.placeholder = "What it means"; meaning.setAttribute("aria-label", "What the field means");
+  meaning.oninput = () => { f.meaning = meaning.value; save(); };
+  const type = el("div", "type");
+  if (f.id === null) {
+    const s = el("select"); ["text", "number", "date"].forEach((t) => s.append(new Option(t, t, false, t === f.type))); s.setAttribute("aria-label", "Type");
+    s.onchange = () => { f.type = s.value; save(); }; type.append(s);
+  } else type.textContent = f.type + (f.required ? ", required" : "");
+  const rep = el("label", "check"), box = el("input"); box.type = "checkbox"; box.checked = !!f.reportable;
+  box.onchange = () => { f.reportable = box.checked; save(); };
+  rep.append(box, "On reports");
+  const del = el("button", "quiet", "Remove"); del.type = "button"; del.setAttribute("aria-label", "Remove " + f.name);
+  del.onclick = () => {
+    if (!confirm("Remove \u201c" + f.name + "\u201d? Rows that use it go back to Needs attention.")) return;
+    fields.splice(index, 1); save(); say("Removed \u201c" + f.name + "\u201d."); render();
+  };
+  r.append(name, meaning, type, rep, del);
+  return r;
+}
+
+function render() {
+  const list = document.getElementById("list"); list.replaceChildren();
+  const lock = el("div", "frow locked"), n = el("div"); n.append(el("div", "", LOCKED.name), el("div", "meta", "Created by the system"));
+  lock.append(n, el("div", "type", LOCKED.meaning), el("div", "type", LOCKED.type), el("div", "type", "Locked"), el("div"));
+  list.append(lock);
+  fields.forEach((f, i) => list.append(row(f, i)));
+}
+
+document.getElementById("add").onclick = () => {
+  let k = 1; while (fields.some((f) => f.name === "new_field_" + k)) k++;
+  fields.push({ name: "new_field_" + k, id: null, history: [], meaning: "", type: "text", required: false, reportable: false });
+  save(); render(); say("Added. Give it a name and a meaning.");
+  const inputs = document.querySelectorAll("#list .frow:last-child input[type=text]"); if (inputs[0]) { inputs[0].focus(); inputs[0].select(); }
+};
+document.getElementById("reset").onclick = () => {
+  if (!confirm("Go back to the original list? Your added, renamed and removed fields are forgotten.")) return;
+  localStorage.removeItem(KEY); fields = copy(); render(); say("Back to the original list.");
+};
+const csvCell = (v) => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replaceAll('"', '""') + '"' : v; };
+document.getElementById("export").onclick = () => {
+  const yes = (b) => (b ? "yes" : "no");
+  const lines = [["field_name", "description", "type", "required", "on_reports", "original_name", "change"]];
+  lines.push([LOCKED.name, LOCKED.meaning, LOCKED.type, yes(LOCKED.required), yes(LOCKED.reportable), LOCKED.name, "system field"]);
+  fields.forEach((f) => {
+    const o = f.id === null ? null : original(f);
+    const change = !o ? "added" : f.name !== o.name ? "renamed" : (f.meaning !== o.meaning || !!f.reportable !== !!o.reportable) ? "edited" : "original";
+    lines.push([f.name, f.meaning, f.type, yes(f.required), yes(f.reportable), o ? o.name : "", change]);
+  });
+  ORIGINAL.slice(1).filter((o) => !fields.some((f) => f.id === o.id)).forEach((o) => lines.push([o.name, o.meaning, o.type, yes(o.required), yes(o.reportable), o.name, "removed"]));
+  const blob = new Blob(["\ufeff" + lines.map((l) => l.map(csvCell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "our_fields.csv"; a.click();
+};
+render();
+</script>
+</body>
+</html>

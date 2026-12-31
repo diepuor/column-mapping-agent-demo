@@ -1,0 +1,188 @@
+{
+  "source_file": "client_a_maple_demo.xlsx",
+  "date": "2026-12-27T13:16:21-06:00",
+  "run_number": 3,
+  "engine": "basalt",
+  "engine_version": "0.10.0",
+  "model_name": "Qwen4-35B-A3B",
+  "context_size": 65536,
+  "mode": "headers_plus_values",
+  "local_options": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8080"
+  },
+  "instructions_sha256": "0a5f96a481bda205527951b658e5a2a48d21c2f1801777729d72f3c6196b8467",
+  "file_sha256": "54ae31438e34167cf0d0a3e11c178500a33c06a8f70f8f0dd2768226b9abcd26",
+  "request_sha256": "81325455c1914ff57c7444444f4cf3432991087f8b4ef49989813e74f3801f9f",
+  "git_commit": "3321bc0",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 17.26,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "File No.",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.9,
+      "reason": "Client's own file reference code; the system creates its own record id, so this is kept for internal tracking only.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Project Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.99,
+      "reason": "Column name and sample values directly match the project_name schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tipo de Acuerdo",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "Spanish 'Tipo de Acuerdo' means 'Agreement Type'; values like Lease, Easement, Option match.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.99,
+      "reason": "Values like Signed and Expired clearly represent the agreement status.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Date Signed",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.99,
+      "reason": "Column name and date values directly match the date_signed schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Effective Date",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.99,
+      "reason": "Column name and date values directly match the effective_date schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Vencimiento",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.97,
+      "reason": "Spanish 'Fecha de Vencimiento' means 'Expiry Date'; values are future dates consistent with agreement end dates.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Landowner",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.99,
+      "reason": "Column name and sample values are clearly landowner names.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Phone",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.99,
+      "reason": "Phone numbers in standard format match the landowner_phone schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Legal Land Description",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.99,
+      "reason": "Values like 4-15-33-20-W4 are Alberta land descriptions matching the schema field exactly.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Acres",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.99,
+      "reason": "Column name 'Acres' and numeric values match the land_area schema field (stored in acres).",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Monto (CAD)",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.97,
+      "reason": "Spanish 'Monto (CAD)' means 'Amount (CAD)'; numeric values match the payment_amount_cad schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Physical File Location",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.99,
+      "reason": "Cabinet and drawer references clearly indicate where physical documents are stored.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Crew Lead",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "Crew Lead is internal operational tracking; not in the schema and likely not printed on reports sent to others.",
+      "needs_human": true,
+      "question": "Is the Crew Lead name ever shown on reports sent to landowners or other external parties?"
+    },
+    {
+      "column_name": "Construction Started",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "Construction start date is internal project tracking; not in the schema and likely not on external reports.",
+      "needs_human": true,
+      "question": "Is the Construction Started date ever shown on reports sent to landowners or other external parties?"
+    },
+    {
+      "column_name": "Documents Received",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "Documents Received date is internal tracking of paperwork; not in the schema and likely not on external reports.",
+      "needs_human": true,
+      "question": "Is the Documents Received date ever shown on reports sent to landowners or other external parties?"
+    },
+    {
+      "column_name": "Fecha de Inspección",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "Spanish 'Fecha de Inspección' means 'Inspection Date'; internal tracking of site inspections, not in the schema.",
+      "needs_human": true,
+      "question": "Is the Inspection Date (Fecha de Inspección) ever shown on reports sent to landowners or other external parties?"
+    }
+  ]
+}

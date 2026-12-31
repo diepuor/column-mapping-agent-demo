@@ -1,0 +1,194 @@
+{
+  "source_file": "client_b_rio_demo.xlsx",
+  "date": "2026-12-27T15:16:35-06:00",
+  "run_number": 3,
+  "engine": "claude",
+  "engine_version": "2.1.358 (Claude Code)",
+  "model_name": "claude-sonnet-5-6",
+  "context_size": "not set by us",
+  "mode": "headers_plus_values",
+  "instructions_version": 2,
+  "local_options": null,
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "claude_effort": "medium"
+  },
+  "instructions_sha256": "e164ae08b86833da8e2d5b2a1d932907d006c884d70d844f431ce4e56294b628",
+  "file_sha256": "9ae8a9c313bab0a5f32ccc67dc5693459392874bee832a5974c80cf242f82ec1",
+  "request_sha256": "f033350a726fe0767d10659ba21c70f1840f0ebd707f0f1f4e1492c8aeb8124b",
+  "git_commit": "762a851",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 16.68,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Nombre del Proyecto",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.99,
+      "reason": "Spanish for project name, and the values are project names.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Código",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "It changes on each row, so it looks like your own reference code, but its use on reports is unknown.",
+      "needs_human": true,
+      "question": "Is \"Código\" printed on reports you send to others, or is it only for your internal tracking?"
+    },
+    {
+      "column_name": "Tipo de Contrato",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.98,
+      "reason": "Holds the kind of agreement, such as lease or easement.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.98,
+      "reason": "Shows where the agreement stands, such as signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Firma",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.99,
+      "reason": "Spanish for signing date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Vigencia",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.97,
+      "reason": "Spanish for the start of the agreement term.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Propietario",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.97,
+      "reason": "Spanish for owner, and the values are people's names.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Teléfono",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.95,
+      "reason": "Phone numbers listed next to the owner.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Descripción Legal (LLD)",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.99,
+      "reason": "Values are Alberta legal land locations.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Hectáreas",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.98,
+      "reason": "Land size in hectares, which is converted to acres on import.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Pago CAD",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.98,
+      "reason": "Payment amount in Canadian dollars.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Payment Frequency",
+      "bucket": "match",
+      "target_field": "payment_frequency",
+      "confidence": 0.99,
+      "reason": "Shows how often payment is made.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Ubicación Física",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.97,
+      "reason": "Shows where the paper files are stored.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Observaciones",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.96,
+      "reason": "A general comments column.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Color de Carpeta",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.95,
+      "reason": "Folder colour is only used to organize paper files.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Construcción",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "Construction start date is not in the schema and is likely to appear on reports.",
+      "needs_human": true,
+      "question": "Is the construction start date (\"Inicio de Construcción\") printed on reports you send to others?"
+    },
+    {
+      "column_name": "Documentos Recibidos",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "The date documents arrived looks like internal tracking.",
+      "needs_human": true,
+      "question": "Is the date in \"Documentos Recibidos\" printed on reports you send to others, or is it only for your internal tracking?"
+    },
+    {
+      "column_name": "Sent to Finance",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.5,
+      "reason": "The values are dates that seem to record a past handoff, but the system may need to do the sending.",
+      "needs_human": true,
+      "question": "For \"Sent to Finance\", should the system actually send something to Finance, or only record the date it was sent (and is that date printed on reports)?"
+    }
+  ]
+}

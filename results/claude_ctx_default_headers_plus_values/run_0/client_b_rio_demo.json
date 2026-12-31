@@ -1,0 +1,184 @@
+{
+  "source_file": "client_b_rio_demo.xlsx",
+  "date": "2026-12-23T15:09:41-06:00",
+  "engine": "claude",
+  "model_name": "claude-sonnet-5-6",
+  "mode": "headers_plus_values",
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "claude_effort": "medium"
+  },
+  "calls": [
+    {
+      "seconds": 14.15,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Nombre del Proyecto",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.99,
+      "reason": "Spanish for project name, and the values are project names.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Código",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.55,
+      "reason": "Looks like the client's own reference code, which is not the system's record id. Report use is unknown.",
+      "needs_human": true,
+      "question": "Is the \"Código\" reference printed on reports sent to others, or used only for your internal tracking?"
+    },
+    {
+      "column_name": "Tipo de Contrato",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.98,
+      "reason": "Contract type, with values such as lease, easement and purchase.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.97,
+      "reason": "The values show whether the agreement is signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Firma",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.98,
+      "reason": "Spanish for signing date. Dates are in day/month/year order.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Vigencia",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.97,
+      "reason": "Spanish for start of the term. Dates are in day/month/year order.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Propietario",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.97,
+      "reason": "Spanish for owner, and the values are people's names.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Teléfono",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.94,
+      "reason": "Phone numbers, taken to be the owner's.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Descripción Legal (LLD)",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.99,
+      "reason": "Legal land description in Alberta format.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Hectáreas",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.98,
+      "reason": "Land size in hectares, to be converted to acres on import.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Pago CAD",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.97,
+      "reason": "Payment amount in Canadian dollars.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Payment Frequency",
+      "bucket": "match",
+      "target_field": "payment_frequency",
+      "confidence": 0.99,
+      "reason": "How often the payment is made.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Ubicación Física",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.97,
+      "reason": "Physical storage place of the paper documents.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Observaciones",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.96,
+      "reason": "General comments column.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Color de Carpeta",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.94,
+      "reason": "Folder colour is only useful for internal filing.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Construcción",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "Construction start date is not in the schema and is likely to be reported.",
+      "needs_human": true,
+      "question": "Is the construction start date (\"Inicio de Construcción\") printed on reports sent to others?"
+    },
+    {
+      "column_name": "Documentos Recibidos",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "The date documents were received looks like internal tracking.",
+      "needs_human": true,
+      "question": "Is the date in \"Documentos Recibidos\" printed on reports sent to others, or used only for internal tracking?"
+    },
+    {
+      "column_name": "Sent to Finance",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.5,
+      "reason": "Sending to Finance seems to be an action, but the column may only record past send dates.",
+      "needs_human": true,
+      "question": "Should the system send the agreement to Finance (or notify them), or only record the date it was sent?"
+    }
+  ]
+}

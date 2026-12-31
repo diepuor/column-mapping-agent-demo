@@ -1,0 +1,187 @@
+{
+  "source_file": "client_b_rio_demo.xlsx",
+  "date": "2026-12-23T15:07:32-06:00",
+  "engine": "strata",
+  "model_name": "qwen4-35b-a3b-compact",
+  "mode": "headers_only",
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8070",
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "calls": [
+    {
+      "seconds": 17.96,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Nombre del Proyecto",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.97,
+      "reason": "Spanish for 'Project Name', directly matches the schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Código",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "A client reference code is internal tracking, not the system's record id.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tipo de Contrato",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.95,
+      "reason": "Spanish for 'Contract Type', same as agreement type.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.95,
+      "reason": "Status of the agreement, matches agreement_status.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Firma",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.95,
+      "reason": "Spanish for 'Signing Date', matches date_signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Vigencia",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.95,
+      "reason": "Spanish for 'Start of Validity', matches effective_date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Propietario",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.95,
+      "reason": "Spanish for 'Owner', matches landowner_name.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Teléfono",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.95,
+      "reason": "Spanish for 'Phone', matches landowner_phone.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Descripción Legal (LLD)",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.97,
+      "reason": "Legal land description (LLD), directly matches the schema field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Hectáreas",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.95,
+      "reason": "Hectares column; system converts to acres on import.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Pago CAD",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.95,
+      "reason": "Payment in CAD, matches payment_amount_cad.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Payment Frequency",
+      "bucket": "match",
+      "target_field": "payment_frequency",
+      "confidence": 0.97,
+      "reason": "English column name directly matches payment_frequency.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Ubicación Física",
+      "bucket": "match",
+      "target_field": "document_location",
+      "confidence": 0.85,
+      "reason": "Spanish for 'Physical Location', likely where documents are stored.",
+      "needs_human": true,
+      "question": "Does 'Ubicación Física' refer to where the paper documents are stored, or to the physical location of the land?"
+    },
+    {
+      "column_name": "Observaciones",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.9,
+      "reason": "Spanish for 'Observations/Remarks', a general comments column.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Color de Carpeta",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Folder colour is an internal office tracking detail, not reported.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Construcción",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Construction start date is not in the schema; unclear if it appears on reports.",
+      "needs_human": true,
+      "question": "Is 'Inicio de Construcción' (Construction Start) printed on any reports sent to others?"
+    },
+    {
+      "column_name": "Documentos Recibidos",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Documents received is internal tracking of paperwork status; unclear if reported.",
+      "needs_human": true,
+      "question": "Is 'Documentos Recibidos' (Documents Received) shown on any reports sent to others, or is it just internal tracking?"
+    },
+    {
+      "column_name": "Sent to Finance",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.8,
+      "reason": "Sending to Finance is an action with a side effect, not stored information.",
+      "needs_human": false,
+      "question": null
+    }
+  ]
+}

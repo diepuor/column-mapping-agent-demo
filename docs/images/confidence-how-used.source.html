@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Source of confidence-how-used.png (screenshot of this page at 900 px wide). Made-up demo, no real data. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How confidence is used</title>
+<style>
+  :root { --bg:#0f1115; --surface:#161920; --line:rgba(232,234,237,.12); --text:#e8eaed; --text2:#b4bac5; --muted:#8b93a0; --amber:#e5b567; --green:#6fbf8b; --blue:#6aa7e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); font:400 17px/26px "Segoe UI", system-ui, Arial, sans-serif; color:var(--text); -webkit-font-smoothing:antialiased; }
+  #card { width:900px; padding:32px 32px 28px; background:var(--bg); }
+  h1 { margin:0 0 4px; font-size:24px; line-height:32px; font-weight:600; }
+  .sub { color:var(--text2); margin:0 0 24px; }
+  .scale { position:relative; margin:0 0 32px; padding-top:28px; }
+  .bar { display:flex; height:44px; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+  .bar div { display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:500; padding:8px 20px; text-align:center; }
+  .ask { width:70%; background:rgba(229,181,103,.16); color:var(--amber); }
+  .ok { width:30%; background:rgba(111,191,139,.16); color:var(--green); }
+  .tick { position:absolute; left:70%; top:22px; bottom:-4px; width:2px; background:var(--text); transform:translateX(-1px); }
+  .lab { position:absolute; top:0; font-size:15px; line-height:20px; color:var(--text2); }
+  .lab.l0 { left:0; } .lab.l70 { left:70%; transform:translateX(-50%); color:var(--text); font-weight:600; } .lab.l100 { right:0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .case { background:var(--surface); border:1px solid color-mix(in srgb, var(--c) 40%, transparent); border-radius:12px; padding:16px 20px 18px; }
+  .case.g { --c:var(--green); } .case.a { --c:var(--amber); } .case.b { --c:var(--blue); }
+  .chip { display:inline-flex; align-items:center; gap:8px; font-size:14px; line-height:20px; font-weight:500; color:var(--c); margin-bottom:6px; }
+  .chip::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--c); }
+  .case h2 { margin:0 0 10px; font-size:18px; line-height:26px; font-weight:600; }
+  .case dl { margin:0; }
+  .case dt { font-size:13px; line-height:18px; color:var(--muted); margin-top:8px; }
+  .case dd { margin:0; font-size:16px; line-height:24px; color:var(--text); }
+  .foot { margin:24px 0 0; color:var(--text2); font-size:16px; line-height:24px; }
+</style>
+</head>
+<body>
+<div id="card">
+  <h1>How confidence is used</h1>
+  <p class="sub">Confidence is how sure the model says it is. It is not a measured accuracy.</p>
+
+  <div class="scale">
+    <span class="lab l0">0%</span><span class="lab l70">70% limit</span><span class="lab l100">100%</span>
+    <div class="bar"><div class="ask">A person is asked</div><div class="ok">Starts approved</div></div>
+    <div class="tick"></div>
+  </div>
+
+  <div class="grid">
+    <div class="case g">
+      <span class="chip">Matched</span>
+      <h2>A match at 70% or more, and the model has no question</h2>
+      <dl>
+        <dt>What happens</dt><dd>Not flagged. The card starts approved.</dd>
+        <dt>What the person does</dt><dd>Nothing, unless it looks wrong.</dd>
+      </dl>
+    </div>
+    <div class="case a">
+      <span class="chip">Needs attention</span>
+      <h2>A match below 70%</h2>
+      <dl>
+        <dt>What happens</dt><dd>Flagged automatically, even if the model did not ask. It comes with a question for the client.</dd>
+        <dt>What the person does</dt><dd>Answers the question, then approves or edits.</dd>
+      </dl>
+    </div>
+    <div class="case a">
+      <span class="chip">Needs attention</span>
+      <h2>Any card where the model asks a question, at any confidence</h2>
+      <dl>
+        <dt>What happens</dt><dd>Flagged. For example, an ID column that could be the client's own code or the project number.</dd>
+        <dt>What the person does</dt><dd>Answers the question, then approves or edits.</dd>
+      </dl>
+    </div>
+    <div class="case b">
+      <span class="chip">Needs attention</span>
+      <h2>A custom field, new field or new feature, even at 90%</h2>
+      <dl>
+        <dt>What happens</dt><dd>Always goes to Needs attention, because there is no existing field to match. Confidence does not change that.</dd>
+        <dt>What the person does</dt><dd>Picks a field name or types a new one, then approves.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <p class="foot">A person can always change any card, including approved ones, with the Edit button.</p>
+</div>
+</body>
+</html>

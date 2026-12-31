@@ -1,0 +1,194 @@
+{
+  "source_file": "client_d_tower_demo.xlsx",
+  "date": "2026-12-27T14:56:13-06:00",
+  "run_number": 2,
+  "engine": "claude",
+  "engine_version": "2.1.358 (Claude Code)",
+  "model_name": "claude-sonnet-5-6",
+  "context_size": "not set by us",
+  "mode": "headers_plus_values",
+  "instructions_version": 1,
+  "local_options": null,
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "claude_effort": "medium"
+  },
+  "instructions_sha256": "0a5f96a481bda205527951b658e5a2a48d21c2f1801777729d72f3c6196b8467",
+  "file_sha256": "2fdcee8a928002dc585fe439d6cd6d3e3189493a51e6d9763f5caa97ff6e03dc",
+  "request_sha256": "4ca587fa3a40abf6bb2de267aec687f32c89130d27e124a11a6ab42831e3c2c9",
+  "git_commit": "762a851",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 14.4,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Site Ref",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.55,
+      "reason": "Looks like the client's own site code, but it may be printed on reports.",
+      "needs_human": true,
+      "question": "Is \"Site Ref\" printed on reports sent to others, or only used inside your team?"
+    },
+    {
+      "column_name": "Job Code",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "Looks like an internal job code shared by several rows.",
+      "needs_human": true,
+      "question": "Is \"Job Code\" printed on reports sent to others, or only used for internal tracking?"
+    },
+    {
+      "column_name": "Lease No.",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "A lease number identifies the agreement and is likely shown on reports. It is not the system's record id.",
+      "needs_human": true,
+      "question": "Is \"Lease No.\" printed on reports sent to others?"
+    },
+    {
+      "column_name": "Tracking #",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "A tracking number is likely for internal follow-up only. It is not the system's record id.",
+      "needs_human": true,
+      "question": "Is \"Tracking #\" printed on reports sent to others, or only used for internal tracking?"
+    },
+    {
+      "column_name": "Folio",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.5,
+      "reason": "Looks like a file reference number, but its use is not clear.",
+      "needs_human": true,
+      "question": "What is \"Folio\" (for example, a paper file number), and is it printed on reports?"
+    },
+    {
+      "column_name": "Program Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.85,
+      "reason": "Program names such as \"Prairie Signal Build\" work as project names.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Instrument",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "Values are kinds of agreement: Lease, Easement, Option.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Standing",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.97,
+      "reason": "Values show where the agreement stands: Signed, Expired.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Executed On",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.97,
+      "reason": "\"Executed On\" means the day it was signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Commences",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.97,
+      "reason": "\"Commences\" is the start date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Lapses",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.97,
+      "reason": "\"Lapses\" is the end date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Grantor",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.95,
+      "reason": "The grantor is the land owner giving the rights.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Grantor Tel",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.97,
+      "reason": "Phone number of the grantor.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Parcel Location",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.98,
+      "reason": "Values are Alberta land locations.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Compound (ha)",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.7,
+      "reason": "Seems to be the leased compound area in hectares, to be converted to acres. It is not the whole parcel.",
+      "needs_human": true,
+      "question": "Should the land size in reports be the tower compound area shown in \"Compound (ha)\", not the whole parcel?"
+    },
+    {
+      "column_name": "Field Tech",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "The assigned technician is internal tracking information.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tower Height (m)",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "Tower height is a technical fact likely shown on reports, and the schema has no field for it.",
+      "needs_human": true,
+      "question": "Is \"Tower Height (m)\" printed on reports sent to others?"
+    },
+    {
+      "column_name": "Renewal Reminder",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "A reminder must be sent on this date, so it is an action and not just stored data.",
+      "needs_human": true,
+      "question": "On the \"Renewal Reminder\" date, should the system send a reminder, and to whom?"
+    }
+  ]
+}

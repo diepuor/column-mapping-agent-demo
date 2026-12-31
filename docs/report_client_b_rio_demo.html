@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column mapping review</title>
+<style>
+  /* One neutral ramp, one warm accent. Bucket colors are small dots only. */
+  :root { --bg:#0f1115; --surface:#161920; --raised:#1d212a; --line:rgba(232,234,237,.1);
+          --text:#e8eaed; --text2:#a3aab6; --muted:#8b93a0; --accent:#e5b567; --ok:#6fbf8b; --low:#d98080;
+          --match:#6fbf8b; --custom_field:#6aa7d8; --new_field:#d9a441; --new_feature:#c785b0; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px 24px 64px; background:var(--bg); color:var(--text); font:400 16px/24px "Segoe UI", system-ui, Arial, sans-serif; font-variant-numeric:tabular-nums; }
+  main { max-width:960px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:28px; line-height:32px; font-weight:600; }
+  .nav { display:flex; justify-content:space-between; gap:16px; margin-bottom:16px; }
+  .back { display:inline-block; color:var(--text2); font-size:14px; line-height:20px; text-decoration:none; border-radius:4px; }
+  .back:hover { color:var(--text); }
+  .kicker { color:var(--accent); font-size:14px; line-height:20px; margin-bottom:4px; }
+  .sub { color:var(--text2); font-size:14px; line-height:20px; margin-bottom:24px; }
+  .bar { height:8px; background:var(--raised); border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; background:#f28c38; border-radius:4px; transition:width .2s ease-out, background-color .3s ease-out; }
+  .bar > div.full { background:var(--match); }
+  .progress { display:flex; justify-content:space-between; margin:8px 0 24px; font-size:14px; line-height:20px; color:var(--text2); }
+  .progress b { color:var(--text); font-weight:500; }
+  .counts { display:flex; gap:24px; flex-wrap:wrap; margin-bottom:24px; font-size:14px; line-height:20px; color:var(--text2); }
+  .counts span { display:inline-flex; align-items:center; gap:8px; }
+  .counts b { color:var(--text); font-weight:500; font-size:16px; }
+  .dot { width:8px; height:8px; border-radius:50%; flex:none; background:var(--text2); }
+  @view-transition { navigation: auto; }
+  /* Two tabs. Amber = needs a person, green = matched. The icon and the label say it too, not only the color. */
+  .tabs { display:inline-flex; flex-wrap:wrap; gap:4px; padding:4px; background:var(--surface); border:1px solid var(--line); border-radius:12px; max-width:100%; margin-bottom:16px; }
+  .tab { --c:var(--muted); display:inline-flex; align-items:center; gap:8px; border:0; background:none; color:var(--text2); padding:8px 16px; border-radius:8px; font-family:inherit; font-size:15px; line-height:20px; font-weight:500; cursor:pointer; transition:background-color .15s ease-out, color .15s ease-out, box-shadow .15s ease-out, transform .15s ease-out; }
+  .tab.attention { --c:var(--accent); }
+  .tab.matched { --c:var(--match); }
+  .tab.all { --c:var(--text2); }
+  .tab:hover { color:var(--text); }
+  .tab:active { transform:scale(.98); }
+  .tab .ico { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border:1.5px solid var(--c); border-radius:50%; color:var(--c); font-size:11px; line-height:1; font-weight:600; }
+  .tab small { color:var(--muted); font-size:13px; }
+  .tab.on { background:color-mix(in srgb, var(--c) 14%, var(--raised)); color:var(--text); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 70%, transparent); }
+  .tab.on .ico { background:var(--c); color:#111; }
+  .tab.on small { color:var(--text); }
+  @media (prefers-reduced-motion: reduce) { .tab { transition:none; } }
+  .tools { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .hint { color:var(--text2); font-size:14px; line-height:20px; margin:0 0 16px; }
+  .row { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:8px; }
+  .row { transition:background-color .3s ease-out, border-color .3s ease-out; }
+  .row.done { border-color:color-mix(in srgb, var(--match) 40%, var(--line)); background:color-mix(in srgb, var(--match) 8%, var(--surface)); }
+  /* The icon says it too: ! = a person has to decide, check = confirmed. */
+  .state { --c:var(--muted); flex:none; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border:1.5px solid var(--c); border-radius:50%; color:var(--c); font-size:13px; line-height:1; font-weight:600; }
+  .state.warn { --c:var(--accent); }
+  .state.ok { --c:var(--match); }
+  .state svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .state svg path { stroke-dasharray:20; }
+  @keyframes ring { from { box-shadow:0 0 0 0 rgba(229,181,103,.6); } to { box-shadow:0 0 0 10px rgba(229,181,103,0); } }
+  @keyframes tint { from { background:var(--surface); border-color:var(--line); } }
+  @keyframes okpop { 0% { transform:scale(.7); } 60% { transform:scale(1.12); } 100% { transform:scale(1); } }
+  @keyframes drawcheck { from { stroke-dashoffset:20; } to { stroke-dashoffset:0; } }
+  .row.pulse .state.warn { animation:ring 1.2s ease-out 2; animation-delay:calc(var(--k) * 120ms); }
+  .row.fresh { animation:tint .9s ease-out; }
+  .row.fresh .state.ok { animation:okpop .4s ease-out; }
+  .row.fresh .state.ok svg path { animation:drawcheck .45s ease-out .1s both; }
+  @media (prefers-reduced-motion: reduce) { .row, .state, .state svg path { animation:none !important; transition:none !important; } }
+  .top { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .name { font-size:18px; line-height:24px; font-weight:600; min-width:160px; }
+  .badge { display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--text2); }
+  .target { color:var(--text2); font-size:14px; }
+  .conf { display:flex; align-items:center; gap:8px; margin-left:auto; color:var(--muted); font-size:13px; }
+  .conf-label { color:var(--muted); }
+  .conf-pct { min-width:3ch; text-align:right; font-variant-numeric:tabular-nums; color:var(--text2); }
+  .confnote { color:var(--text2); font-size:14px; line-height:20px; max-width:720px; margin:-8px 0 24px; text-wrap:pretty; }
+  .meter { position:relative; width:96px; height:4px; background:var(--raised); border-radius:2px; }
+  .meter i { position:absolute; left:0; top:0; height:100%; border-radius:2px; }
+  .meter u { position:absolute; top:-4px; width:1px; height:12px; background:var(--text2); }
+  .reason { color:var(--text2); font-size:14px; line-height:20px; margin:8px 0 0; }
+  .ask { background:rgba(229,181,103,.08); border-left:2px solid var(--accent); border-radius:4px 8px 8px 4px; padding:12px 16px; margin-top:12px; }
+  .ask small { display:block; color:var(--accent); font-size:13px; line-height:16px; margin-bottom:4px; }
+  .propose { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+  .propose label { color:var(--text2); font-size:14px; }
+  .actions { margin-top:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button, select, input { font:inherit; font-size:14px; line-height:20px; border-radius:8px; border:1px solid var(--line); background:var(--raised); color:var(--text); padding:8px 12px; }
+  button { cursor:pointer; transition:background-color .12s; }
+  button:hover { background:#252a35; }
+  button.primary { background:var(--text); color:#111; border-color:var(--text); font-weight:500; }
+  button.primary:hover { background:#fff; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  input[type=text] { min-width:240px; }
+  .status { font-size:13px; color:var(--text2); }
+  .mini { display:flex; align-items:center; gap:16px; padding:8px 20px; }
+  .mini .name { font-size:16px; font-weight:500; min-width:200px; }
+  .mini .actions { margin:0; }
+  .empty { color:var(--text2); padding:32px 0; text-align:center; }
+  footer { color:var(--muted); font-size:13px; line-height:20px; margin-top:32px; }
+  @media (max-width: 700px) { body { padding:16px; } .conf { margin-left:0; } .mini { flex-wrap:wrap; } .mini .actions { margin-left:0; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="nav"><a class="back" href="index.html">← Back to files</a><a class="back" href="fields.html">Our fields</a></nav>
+  <div class="kicker">Column mapping review</div>
+  <h1 id="file"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="progress"><span id="count"></span><span id="left"></span></div>
+  <div class="counts" id="counts"></div>
+  <p class="confnote" id="confnote"></p>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+  <div class="tools">
+    <button class="primary" id="export">Export confirmed mapping (CSV)</button>
+    <button id="reset">Start over</button>
+  </div>
+  <footer>The agent only proposes. Approve a row, or edit it. Your choices stay in this browser. All data in this report is made up.</footer>
+</main>
+<script>
+const D = {"source_file": "client_b_rio_demo.xlsx", "display_name": "Option B - Rio", "date": "2026-12-27T15:11:59-06:00", "engine": "claude", "model_name": "claude-sonnet-5-6", "mode": "headers_only", "confidence_limit": 0.7, "columns": [{"column_name": "Nombre del Proyecto", "bucket": "match", "target_field": "project_name", "confidence": 0.99, "reason": "Spanish for project name.", "needs_human": false, "question": null}, {"column_name": "Código", "bucket": "custom_field", "target_field": null, "confidence": 0.5, "reason": "A code, likely your own reference, but it could be the project number.", "needs_human": true, "question": "Is \"Código\" your own reference code, or is it the number of the project?"}, {"column_name": "Tipo de Contrato", "bucket": "match", "target_field": "agreement_type", "confidence": 0.97, "reason": "Spanish for contract type.", "needs_human": false, "question": null}, {"column_name": "Status", "bucket": "match", "target_field": "agreement_status", "confidence": 0.92, "reason": "Status most likely means where the agreement stands.", "needs_human": false, "question": null}, {"column_name": "Fecha de Firma", "bucket": "match", "target_field": "date_signed", "confidence": 0.98, "reason": "Spanish for signing date.", "needs_human": false, "question": null}, {"column_name": "Inicio de Vigencia", "bucket": "match", "target_field": "effective_date", "confidence": 0.96, "reason": "Spanish for start of the term.", "needs_human": false, "question": null}, {"column_name": "Propietario", "bucket": "match", "target_field": "landowner_name", "confidence": 0.95, "reason": "Spanish for owner.", "needs_human": false, "question": null}, {"column_name": "Teléfono", "bucket": "match", "target_field": "landowner_phone", "confidence": 0.92, "reason": "Spanish for phone, most likely the owner's.", "needs_human": false, "question": null}, {"column_name": "Descripción Legal (LLD)", "bucket": "match", "target_field": "land_legal_description", "confidence": 0.99, "reason": "Legal land description (LLD).", "needs_human": false, "question": null}, {"column_name": "Hectáreas", "bucket": "match", "target_field": "land_area", "confidence": 0.95, "reason": "Land size in hectares, converted to acres on import.", "needs_human": false, "question": null}, {"column_name": "Pago CAD", "bucket": "match", "target_field": "payment_amount_cad", "confidence": 0.96, "reason": "Payment in Canadian dollars.", "needs_human": false, "question": null}, {"column_name": "Payment Frequency", "bucket": "match", "target_field": "payment_frequency", "confidence": 0.99, "reason": "Same as the schema field.", "needs_human": false, "question": null}, {"column_name": "Ubicación Física", "bucket": "match", "target_field": "document_location", "confidence": 0.86, "reason": "Physical location, most likely of the paper documents.", "needs_human": false, "question": null}, {"column_name": "Observaciones", "bucket": "match", "target_field": "notes", "confidence": 0.97, "reason": "Spanish for general comments.", "needs_human": false, "question": null}, {"column_name": "Color de Carpeta", "bucket": "custom_field", "target_field": null, "confidence": 0.95, "reason": "Folder colour is only for internal filing.", "needs_human": false, "question": null}, {"column_name": "Inicio de Construcción", "bucket": "new_field", "target_field": null, "confidence": 0.68, "reason": "Construction start date is not in the schema and is likely reported.", "needs_human": true, "question": "Is the construction start date (\"Inicio de Construcción\") printed on reports sent to others?"}, {"column_name": "Documentos Recibidos", "bucket": "custom_field", "target_field": null, "confidence": 0.65, "reason": "Looks like internal tracking of paperwork received.", "needs_human": true, "question": "Is \"Documentos Recibidos\" only for your internal tracking, or is it printed on reports sent to others?"}, {"column_name": "Sent to Finance", "bucket": "new_feature", "target_field": null, "confidence": 0.55, "reason": "May mean the system should send something to Finance, not only record it.", "needs_human": true, "question": "Should the system actually send something to Finance, or only record that it was already sent?"}], "fields": ["project_name", "agreement_type", "agreement_status", "date_signed", "effective_date", "expiry_date", "landowner_name", "landowner_phone", "land_legal_description", "land_area", "payment_amount_cad", "payment_frequency", "document_location", "notes"]};
+const BUCKETS = {
+  match: "fits an existing field",
+  custom_field: "extra info, internal tracking only",
+  new_field: "needs a real field that does not exist yet",
+  new_feature: "an action with a side effect"
+};
+const KEY = "mapping-report:" + D.source_file + ":" + D.date;
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");   // column index -> {status, bucket, target_field, proposed_name}
+let tab = "attention";
+const editing = new Set();
+const fresh = new Set();   // rows just approved or edited, so only they play the check animation
+let intro = true;          // the attention pulse plays once, when the page opens
+const NS = "http://www.w3.org/2000/svg";
+function stateIcon(done) {
+  const s = el("span", "state " + (done ? "ok" : "warn"));
+  if (!done) { s.textContent = "!"; s.title = "A person has to decide"; return s; }
+  const svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
+  svg.setAttribute("viewBox", "0 0 20 20"); path.setAttribute("d", "M5 10.5l3.2 3.2L15 7"); svg.append(path); s.append(svg); s.title = "Confirmed";
+  return s;
+}
+
+const MODE_TEXT = { headers_only: "column names only", headers_plus_values: "names and sample values" };
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const set = (i, patch) => { state[i] = Object.assign({}, state[i] || {}, patch); save(); };
+// A suggested name for a new field, from the client's column name.
+const suggest = (n) => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+// The field list. The "Our fields" page can edit it; the edits are kept in this browser and the agent is not run again.
+// Each field has an id (its original name), so a renamed field keeps working for rows that point to the old name.
+const FIELD_KEY = "mapping-fields:v1";
+function loadFields() {
+  try { const s = JSON.parse(localStorage.getItem(FIELD_KEY)); if (s && Array.isArray(s.fields)) return s.fields; } catch (e) { /* use the original list */ }
+  return D.fields.map((n) => ({ name: n, id: n, history: [] }));
+}
+const FIELDS = loadFields();
+const fieldNames = () => FIELDS.map((f) => f.name);
+function resolveField(n) {  // the field's name today, or null when it was removed
+  const f = FIELDS.find((x) => x.name === n) || FIELDS.find((x) => x.id === n || (x.history || []).includes(n));
+  return f ? f.name : null;
+}
+const savedTarget = (i) => {  // the field a "match" row points to, before looking it up in the list
+  const s = state[i] || {}, bucket = s.bucket || D.columns[i].bucket;
+  return bucket === "match" ? ("target_field" in s ? s.target_field : D.columns[i].target_field) : null;
+};
+const orphan = (i) => { const t = savedTarget(i); return !!t && resolveField(t) === null; };
+const current = (i) => {
+  // Confident matches start approved. Everything that needs a person starts pending.
+  const c = Object.assign({ status: needsAttention(i) ? "pending" : "approved", bucket: D.columns[i].bucket, target_field: D.columns[i].target_field, proposed_name: null }, state[i]);
+  if (c.proposed_name === null) c.proposed_name = suggest(D.columns[i].column_name);
+  if (c.bucket === "match" && c.target_field) {
+    const name = resolveField(c.target_field);
+    if (name !== null) c.target_field = name;
+    else { c.orphan = c.target_field; c.status = "pending"; }  // the field was removed, so an old approval no longer counts
+  }
+  return c;
+};
+// Where a row lives is decided by the agent's answer (and by a removed field), so rows do not jump around while you work.
+const needsAttention = (i) => D.columns[i].bucket !== "match" || D.columns[i].needs_human || orphan(i);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const dot = (b) => { const d = el("span", "dot"); d.style.background = "var(--" + b + ")"; return d; };
+
+// The field name for a column that is not a match: pick an existing schema field from the list,
+// or choose "New field" and type a proposed name. With live = true every change is saved at once.
+const NEW = "__new__";
+function picker(i, c, live) {
+  const wrap = el("span", "picker");
+  const sel = el("select"); sel.setAttribute("aria-label", "Field name");
+  sel.append(new Option("New field: type a name", NEW));
+  fieldNames().forEach((f) => sel.append(new Option(f, f)));
+  const inp = el("input"); inp.type = "text"; inp.placeholder = "Proposed field name"; inp.setAttribute("aria-label", "Proposed new field name");
+  const existing = fieldNames().includes(c.proposed_name);
+  sel.value = existing ? c.proposed_name : NEW;
+  inp.value = existing ? suggest(D.columns[i].column_name) : c.proposed_name;
+  const value = () => (sel.value === NEW ? inp.value.trim() || suggest(D.columns[i].column_name) : sel.value);
+  const sync = () => { inp.style.display = sel.value === NEW ? "" : "none"; };
+  sel.onchange = () => { sync(); if (live) set(i, { proposed_name: value() }); };
+  inp.oninput = () => { if (live) set(i, { proposed_name: value() }); };  // no redraw, so typing keeps its place
+  sync();
+  wrap.append(sel, inp);
+  return { node: wrap, value };
+}
+
+function editor(i, c, actions) {
+  const bs = el("select"); Object.keys(BUCKETS).forEach((b) => bs.append(new Option(b + " - " + BUCKETS[b], b, false, b === c.bucket)));
+  const fs = el("select"); fieldNames().forEach((f) => fs.append(new Option(f, f, false, f === c.target_field)));
+  const pk = picker(i, c, false);
+  const sync = () => { fs.style.display = bs.value === "match" ? "" : "none"; pk.node.style.display = bs.value === "match" ? "none" : ""; };
+  bs.onchange = sync; sync();
+  const ok = el("button", "primary", "Save change");
+  ok.onclick = () => { set(i, { status: "edited", bucket: bs.value, target_field: bs.value === "match" ? fs.value : null, proposed_name: pk.value() }); editing.delete(i); fresh.add(i); render(); };
+  const no = el("button", "", "Cancel"); no.onclick = () => { editing.delete(i); render(); };
+  actions.append(bs, fs, pk.node, ok, no);
+}
+
+function buttons(i, c, actions) {
+  if (c.status !== "approved") {
+    const a = el("button", "primary", "Approve");
+    a.onclick = () => { const k = current(i); set(i, { status: "approved", bucket: k.bucket, target_field: k.target_field, proposed_name: k.proposed_name }); fresh.add(i); render(); };  // read at click time, so a name typed a moment ago is kept
+    actions.append(a);
+  }
+  const e = el("button", "", "Edit"); e.onclick = () => { editing.add(i); render(); };
+  actions.append(e);
+  if (c.status !== "pending") actions.append(el("span", "status", c.status === "approved" ? "Approved" : "Edited"));
+}
+
+function confidence(col) {
+  const conf = el("div", "conf"), meter = el("div", "meter");
+  const fill = el("i"); fill.style.width = (col.confidence * 100) + "%"; fill.style.background = col.confidence < D.confidence_limit ? "var(--low)" : "var(--ok)";
+  const line = el("u"); line.style.left = (D.confidence_limit * 100) + "%";
+  meter.append(fill, line);
+  const pct = Math.round(col.confidence * 100) + "%";
+  conf.title = "Confidence " + pct + ". The tick marks " + Math.round(D.confidence_limit * 100) + "%.";
+  conf.append(el("span", "conf-label", "Confidence"), meter, el("span", "conf-pct", pct));
+  return conf;
+}
+
+function attentionRow(i, c) {
+  const col = D.columns[i];
+  const done = c.status !== "pending";
+  const row = el("div", "row" + (done ? " done" : (intro ? " pulse" : "")) + (fresh.has(i) ? " fresh" : "")); row.style.setProperty("--k", i);
+  const top = el("div", "top");
+  const badge = el("span", "badge"); badge.title = BUCKETS[c.bucket]; badge.append(dot(c.bucket), c.bucket);
+  top.append(stateIcon(done), el("div", "name", col.column_name), badge, confidence(col));
+  row.append(top, el("p", "reason", col.reason));
+  if (col.needs_human && col.question) {
+    const q = el("div", "ask"); q.append(el("small", "", "Ask the client"), el("div", "", col.question));
+    row.append(q);
+  }
+  if (c.bucket !== "match" && !editing.has(i)) {
+    const p = el("div", "propose");
+    p.append(el("span", "", "Field name"), picker(i, c, true).node); row.append(p);
+  } else if (c.orphan && !editing.has(i)) {
+    const q = el("div", "ask"); q.append(el("small", "", "Field removed"), el("div", "", "\u201c" + c.orphan + "\u201d is not on your list of fields any more. Click Edit and pick another field."));
+    row.append(q);
+  } else if (c.bucket === "match" && c.target_field && !editing.has(i)) {
+    row.append(el("p", "reason", "Goes to: " + c.target_field));
+  }
+  const actions = el("div", "actions");
+  editing.has(i) ? editor(i, c, actions) : buttons(i, c, actions);
+  row.append(actions);
+  return row;
+}
+
+function matchedRow(i, c) {
+  const col = D.columns[i];
+  const done = c.status !== "pending";
+  const row = el("div", "row mini" + (done ? " done" : "") + (fresh.has(i) ? " fresh" : ""));
+  row.append(stateIcon(done), el("div", "name", col.column_name), el("span", "target", "\u2192 " + c.target_field), confidence(col));
+  const actions = el("div", "actions");
+  editing.has(i) ? editor(i, c, actions) : buttons(i, c, actions);
+  row.append(actions);
+  return row;
+}
+
+function render() {
+  const total = D.columns.length;
+  const idx = D.columns.map((_, i) => i);
+  const cur = idx.map(current);
+  const groups = { attention: idx.filter(needsAttention), matched: idx.filter((i) => !needsAttention(i)), all: idx };
+  const open = (g) => groups[g].filter((i) => cur[i].status === "pending").length;
+  const reviewed = groups.attention.length - open("attention");   // progress is about the rows that need a person
+  const need = groups.attention.length;
+
+  document.getElementById("file").textContent = D.display_name;
+  document.title = D.display_name + " \u00b7 column mapping review";
+  document.getElementById("confnote").textContent = "Confidence is how sure the model says it is. It is not a measured accuracy. The tick on each bar marks " + Math.round(D.confidence_limit * 100) + "%: below it a person is asked, and the model can also ask at a higher value.";
+  document.getElementById("sub").textContent = D.source_file + " \u00b7 saved result from " + D.date.slice(0, 10) + " \u00b7 " + D.engine + " (" + D.model_name + ") \u00b7 " + MODE_TEXT[D.mode] + " \u00b7 " + total + " columns";
+  document.getElementById("fill").style.width = (need ? 100 * reviewed / need : 100) + "%";
+  document.getElementById("fill").classList.toggle("full", reviewed === need);  // orange while work is left, green when done
+  const count = document.getElementById("count"); count.replaceChildren(); const b = el("b", "", reviewed + " of " + need); count.append(b, " needing attention reviewed");
+  document.getElementById("left").textContent = open("attention") ? open("attention") + " to decide" : "Nothing left to decide";
+
+  const counts = document.getElementById("counts"); counts.replaceChildren();
+  for (const k of Object.keys(BUCKETS)) { const s = el("span"); s.title = BUCKETS[k]; s.append(dot(k), el("b", "", cur.filter((c) => c.bucket === k).length), k); counts.append(s); }
+
+  const tabs = document.getElementById("tabs"); tabs.replaceChildren();
+  [["attention", "Needs attention", "!"], ["matched", "Matched", "\u2713"], ["all", "All", "\u2261"]].forEach(([id, label, icon]) => {
+    const t = el("button", "tab " + id + (tab === id ? " on" : "")); t.setAttribute("aria-pressed", String(tab === id));
+    t.append(el("span", "ico", icon), el("span", "", label), el("small", "", id === "all" ? groups.all.length + " columns" : open(id) ? open(id) + " open" : groups[id].length + " approved"));
+    t.onclick = () => { tab = id; render(); }; tabs.append(t);
+  });
+
+  const list = document.getElementById("list"); list.replaceChildren();
+  if (tab === "matched") {
+    list.append(el("p", "hint", "These columns fit an existing field and the agent was confident, so they start approved. Use Edit if one is wrong."));
+  } else if (tab === "all") {
+    list.append(el("p", "hint", "Every column of the client's sheet, in the same order. Amber rows need a person, green rows are confirmed."));
+  } else {
+    list.append(el("p", "hint", "These need a person: no matching field, or the agent was unsure. Answer the question, then approve or edit. For a new field, type the name you propose."));
+  }
+  if (!groups[tab].length) list.append(el("div", "empty", "Nothing here."));
+  groups[tab].forEach((i) => list.append(tab === "matched" || (tab === "all" && !needsAttention(i)) ? matchedRow(i, cur[i]) : attentionRow(i, cur[i])));
+  fresh.clear(); intro = false;
+}
+
+function csvCell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replaceAll('"', '""') + '"' : v; }
+document.getElementById("export").onclick = () => {
+  const lines = [["client_column", "bucket", "target_field", "proposed_name", "status", "agent_confidence"].join(",")];
+  D.columns.forEach((col, i) => { const c = current(i); lines.push([col.column_name, c.bucket, c.target_field, c.bucket === "match" ? "" : c.proposed_name, c.status, col.confidence].map(csvCell).join(",")); });
+  const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = D.source_file.replace(/\.[^.]+$/, "") + "_confirmed_mapping.csv"; a.click();
+};
+document.getElementById("reset").onclick = () => { if (confirm("Forget all approvals and edits?")) { state = {}; save(); render(); } };
+render();
+</script>
+</body>
+</html>

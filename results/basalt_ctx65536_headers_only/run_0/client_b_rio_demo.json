@@ -1,0 +1,187 @@
+{
+  "source_file": "client_b_rio_demo.xlsx",
+  "date": "2026-12-23T15:19:45-06:00",
+  "engine": "basalt",
+  "model_name": "Qwen4-35B-A3B",
+  "mode": "headers_only",
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "url": "http://127.0.0.1:8080",
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 8000
+  },
+  "calls": [
+    {
+      "seconds": 18.45,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Nombre del Proyecto",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.97,
+      "reason": "\"Nombre del Proyecto\" is Spanish for \"Project Name\", a direct match.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Código",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "Client's own reference code; the system creates its own record id.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Tipo de Contrato",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.97,
+      "reason": "\"Tipo de Contrato\" is Spanish for \"Agreement Type\", a direct match.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Status",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.95,
+      "reason": "\"Status\" maps to the agreement status field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Fecha de Firma",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.97,
+      "reason": "\"Fecha de Firma\" is Spanish for \"Signing Date\", a direct match.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Vigencia",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.95,
+      "reason": "\"Inicio de Vigencia\" means start of validity, which is the effective date.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Propietario",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.95,
+      "reason": "\"Propietario\" is Spanish for \"Owner\", matching the landowner name field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Teléfono",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.95,
+      "reason": "\"Teléfono\" is Spanish for \"Phone\", matching the landowner phone field.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Descripción Legal (LLD)",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.97,
+      "reason": "\"Descripción Legal (LLD)\" is Spanish for \"Legal Description\", a direct match.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Hectáreas",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.95,
+      "reason": "\"Hectáreas\" is hectares; the system converts to acres on import.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Pago CAD",
+      "bucket": "match",
+      "target_field": "payment_amount_cad",
+      "confidence": 0.97,
+      "reason": "\"Pago CAD\" is Spanish for \"Payment CAD\", a direct match.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Payment Frequency",
+      "bucket": "match",
+      "target_field": "payment_frequency",
+      "confidence": 0.97,
+      "reason": "\"Payment Frequency\" is already in English and matches the schema field exactly.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Ubicación Física",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "\"Ubicación Física\" (physical location) is likely an internal tracking detail, not a report field.",
+      "needs_human": true,
+      "question": "Is \"Ubicación Física\" (physical location) ever printed on reports sent to others, or is it only for internal use?"
+    },
+    {
+      "column_name": "Observaciones",
+      "bucket": "match",
+      "target_field": "notes",
+      "confidence": 0.95,
+      "reason": "\"Observaciones\" is Spanish for \"Observations/Notes\", a general comments column.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Color de Carpeta",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.85,
+      "reason": "\"Color de Carpeta\" (folder color) is an internal office tracking detail.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Inicio de Construcción",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.7,
+      "reason": "\"Inicio de Construcción\" (construction start date) is not in the schema; likely appears on reports.",
+      "needs_human": true,
+      "question": "Is \"Inicio de Construcción\" (construction start date) printed on reports sent to others?"
+    },
+    {
+      "column_name": "Documentos Recibidos",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.7,
+      "reason": "\"Documentos Recibidos\" (documents received) could be internal tracking or a report field.",
+      "needs_human": true,
+      "question": "Is \"Documentos Recibidos\" (documents received) printed on reports sent to others, or is it only for internal tracking?"
+    },
+    {
+      "column_name": "Sent to Finance",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.9,
+      "reason": "\"Sent to Finance\" implies an action with a side effect (sending documents or payment info to the finance team).",
+      "needs_human": false,
+      "question": null
+    }
+  ]
+}

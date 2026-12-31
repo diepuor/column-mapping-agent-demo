@@ -1,0 +1,21 @@
+{
+  "description": "Made-up target schema for a personal demo.",
+  "language_rule": "Fields with allowed_values use the English values listed here. All other text stays as written by the client.",
+  "fields": [
+    {"name": "record_id", "meaning": "Created by the system for each row. It is never taken from a client file.", "type": "text", "required": true},
+    {"name": "project_name", "meaning": "Name of the project", "type": "text", "required": true},
+    {"name": "agreement_type", "meaning": "Kind of agreement", "type": "text", "required": true, "allowed_values": ["Lease", "Easement", "Purchase", "Option", "Right of Way"]},
+    {"name": "agreement_status", "meaning": "Where the agreement stands", "type": "text", "required": true, "allowed_values": ["Draft", "Signed", "Expired", "Cancelled"]},
+    {"name": "date_signed", "meaning": "Day the agreement was signed; empty for drafts", "type": "date", "format": "YYYY-MM-DD", "required": false},
+    {"name": "effective_date", "meaning": "Day the agreement starts", "type": "date", "format": "YYYY-MM-DD", "required": false},
+    {"name": "expiry_date", "meaning": "Day the agreement ends", "type": "date", "format": "YYYY-MM-DD", "required": false},
+    {"name": "landowner_name", "meaning": "Owner of the land", "type": "text", "required": true},
+    {"name": "landowner_phone", "meaning": "Owner's phone number", "type": "text", "required": false},
+    {"name": "land_legal_description", "meaning": "Alberta land location, for example 4-15-33-20-W4 or NW-8-45-8-W5", "type": "text", "required": true},
+    {"name": "land_area", "meaning": "Size of the land, stored in acres. Values in hectares are converted on import.", "type": "number", "required": false},
+    {"name": "payment_amount_cad", "meaning": "Payment in Canadian dollars", "type": "number", "required": false},
+    {"name": "payment_frequency", "meaning": "How often the payment is made", "type": "text", "required": false, "allowed_values": ["One-time", "Monthly", "Annual"]},
+    {"name": "document_location", "meaning": "Where the paper documents are stored", "type": "text", "required": false},
+    {"name": "notes", "meaning": "Anything else", "type": "text", "required": false}
+  ]
+}

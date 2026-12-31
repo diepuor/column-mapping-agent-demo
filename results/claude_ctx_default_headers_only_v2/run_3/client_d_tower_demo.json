@@ -1,0 +1,194 @@
+{
+  "source_file": "client_d_tower_demo.xlsx",
+  "date": "2026-12-27T15:16:07-06:00",
+  "run_number": 3,
+  "engine": "claude",
+  "engine_version": "2.1.358 (Claude Code)",
+  "model_name": "claude-sonnet-5-6",
+  "context_size": "not set by us",
+  "mode": "headers_only",
+  "instructions_version": 2,
+  "local_options": null,
+  "settings": {
+    "confidence_limit": 0.7,
+    "max_retries": 2,
+    "sample_count": 5,
+    "claude_effort": "medium"
+  },
+  "instructions_sha256": "e164ae08b86833da8e2d5b2a1d932907d006c884d70d844f431ce4e56294b628",
+  "file_sha256": "2fdcee8a928002dc585fe439d6cd6d3e3189493a51e6d9763f5caa97ff6e03dc",
+  "request_sha256": "4122efe90fb4ce53da923ae3822e6a0d28135abfe41dbe3a71da4aa90424ec62",
+  "git_commit": "762a851",
+  "git_dirty": false,
+  "calls": [
+    {
+      "seconds": 15.66,
+      "problems": []
+    }
+  ],
+  "error": null,
+  "columns": [
+    {
+      "column_name": "Site Ref",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.5,
+      "reason": "Looks like your own site reference, but it could be the project number.",
+      "needs_human": true,
+      "question": "Is \"Site Ref\" your own internal reference, or is it the number of the project?"
+    },
+    {
+      "column_name": "Job Code",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.45,
+      "reason": "A job code is often the project number, which would likely appear on reports.",
+      "needs_human": true,
+      "question": "Is \"Job Code\" your own internal reference, or is it the number of the project?"
+    },
+    {
+      "column_name": "Lease No.",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Your reference for the lease, which is likely printed on reports. It is not the system's record id.",
+      "needs_human": true,
+      "question": "Is \"Lease No.\" printed on reports you send to others, or is it only used for internal tracking?"
+    },
+    {
+      "column_name": "Tracking #",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.6,
+      "reason": "Looks like your own tracking number, but it could be the project number.",
+      "needs_human": true,
+      "question": "Is \"Tracking #\" your own internal reference, or is it the number of the project?"
+    },
+    {
+      "column_name": "Folio",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.55,
+      "reason": "Looks like your own file number, but it could be the project number.",
+      "needs_human": true,
+      "question": "Is \"Folio\" your own internal reference, or is it the number of the project?"
+    },
+    {
+      "column_name": "Program Name",
+      "bucket": "match",
+      "target_field": "project_name",
+      "confidence": 0.82,
+      "reason": "A program name most likely means the name of the project.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Instrument",
+      "bucket": "match",
+      "target_field": "agreement_type",
+      "confidence": 0.88,
+      "reason": "Instrument is a legal term for the kind of agreement.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Standing",
+      "bucket": "match",
+      "target_field": "agreement_status",
+      "confidence": 0.92,
+      "reason": "Standing means where the agreement stands.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Executed On",
+      "bucket": "match",
+      "target_field": "date_signed",
+      "confidence": 0.97,
+      "reason": "Executed On is the day the agreement was signed.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Commences",
+      "bucket": "match",
+      "target_field": "effective_date",
+      "confidence": 0.96,
+      "reason": "Commences is the day the agreement starts.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Lapses",
+      "bucket": "match",
+      "target_field": "expiry_date",
+      "confidence": 0.96,
+      "reason": "Lapses is the day the agreement ends.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Grantor",
+      "bucket": "match",
+      "target_field": "landowner_name",
+      "confidence": 0.92,
+      "reason": "The grantor of a land agreement is normally the landowner.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Grantor Tel",
+      "bucket": "match",
+      "target_field": "landowner_phone",
+      "confidence": 0.93,
+      "reason": "Phone number of the grantor, who is the landowner.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Parcel Location",
+      "bucket": "match",
+      "target_field": "land_legal_description",
+      "confidence": 0.85,
+      "reason": "Parcel location most likely holds the legal land location.",
+      "needs_human": false,
+      "question": null
+    },
+    {
+      "column_name": "Compound (ha)",
+      "bucket": "match",
+      "target_field": "land_area",
+      "confidence": 0.65,
+      "reason": "Area in hectares, converted to acres on import. It may cover only the compound, not all the land.",
+      "needs_human": true,
+      "question": "Is \"Compound (ha)\" the land area covered by the agreement, or only a fenced equipment area that differs from it?"
+    },
+    {
+      "column_name": "Field Tech",
+      "bucket": "custom_field",
+      "target_field": null,
+      "confidence": 0.68,
+      "reason": "The assigned field technician is likely used only for internal tracking.",
+      "needs_human": true,
+      "question": "Is \"Field Tech\" printed on reports you send to others, or is it only used for internal tracking?"
+    },
+    {
+      "column_name": "Tower Height (m)",
+      "bucket": "new_field",
+      "target_field": null,
+      "confidence": 0.65,
+      "reason": "Tower height is not in the schema and is likely shown on reports.",
+      "needs_human": true,
+      "question": "Is \"Tower Height (m)\" printed on reports you send to others, or is it only used for internal tracking?"
+    },
+    {
+      "column_name": "Renewal Reminder",
+      "bucket": "new_feature",
+      "target_field": null,
+      "confidence": 0.75,
+      "reason": "A renewal reminder means something must happen before the agreement ends.",
+      "needs_human": true,
+      "question": "Should the system send a reminder for renewals, or does this column only record information about reminders?"
+    }
+  ]
+}
