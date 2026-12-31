@@ -7,7 +7,7 @@ A prospect arrives at a discovery meeting with an Excel export from their old sy
 
 This agent does the first pass. It reads only the column names, proposes a place for each one, and writes a question when it is not sure. The people in the room answer the questions and fix the rest, right there in the meeting. It only proposes. A person always confirms.
 
-https://github.com/user-attachments/assets/cc70a81e-def3-439c-85dc-8fe8801dd4b8
+https://github.com/user-attachments/assets/638515a4-41f3-494f-9a0a-f09edba903dd
 
 ## What it looks like
 The start page of the demo, with an animated example of columns being sorted. All data is made up.
